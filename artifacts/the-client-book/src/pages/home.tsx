@@ -43,14 +43,14 @@ export default function Home() {
                   Built for Skin Specialists
                 </span>
                 <h1 className="text-5xl lg:text-6xl font-brand font-medium tracking-tight text-foreground leading-[1.1]">
-                  All your clients. <br/>
-                  <span className="text-[#C2A3A3] italic font-serif">One beautiful app.</span>
+                  Run a clinic,<br/>
+                  <span className="text-[#C2A3A3] italic font-serif">not a beauty room.</span>
                 </h1>
               </motion.div>
               
               <motion.div variants={item}>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Ditch the paper forms and scattered notes. The Client Book is a serene, dedicated digital record system for self-employed skin specialists.
+                  Everything you know about your clients — in one place. No more scattered notes, paper forms, or switching between apps.
                 </p>
               </motion.div>
               
@@ -84,8 +84,8 @@ export default function Home() {
       <section id="features" className="py-24 bg-[#F7F6F4] relative">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-brand font-medium mb-4 text-foreground">Everything you need, nothing you don't.</h2>
-            <p className="text-muted-foreground text-lg">Designed specifically for the workflow of a modern skin therapist.</p>
+            <h2 className="text-3xl md:text-4xl font-brand font-medium mb-4 text-foreground">Everything you know about your clients — in one place.</h2>
+            <p className="text-muted-foreground text-lg">No fluff. No complexity. Just exactly what a skin specialist needs, every single day.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -155,16 +155,16 @@ export default function Home() {
             
             <div className="flex flex-col space-y-8">
               <div>
-                <h2 className="text-3xl md:text-4xl font-brand font-medium mb-6 text-foreground">Why skin specialists choose us</h2>
+                <h2 className="text-3xl md:text-4xl font-brand font-medium mb-6 text-foreground">Build stronger relationships.<br/><span className="text-[#C2A3A3] italic font-serif">Don't rely on memory.</span></h2>
                 <p className="text-lg text-muted-foreground mb-8">
-                  Most booking apps treat client notes as an afterthought. We built The Client Book to be a dedicated, elegant space for your clinical records.
+                  When you truly know your clients — their skin history, their preferences, the details they mentioned in passing — you build trust. And when you build trust, you build your diary.
                 </p>
                 <ul className="space-y-4">
                   {[
-                    "No clunky booking systems attached",
-                    "Aesthetically pleasing, calm interface",
-                    "Built specifically for skin and beauty professionals",
-                    "Completely secure and private"
+                    "You'll never forget anything about a client again",
+                    "Increase repeat bookings without chasing clients",
+                    "Run your business like a clinic, not a beauty room",
+                    "Everything in one place — no switching between apps"
                   ].map((text, i) => (
                     <li key={i} className="flex items-start">
                       <CheckCircle2 className="w-5 h-5 text-[#C2A3A3] mr-3 shrink-0 mt-0.5" />
@@ -229,12 +229,12 @@ export default function Home() {
       {/* CTA Section */}
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-brand font-medium mb-6 text-foreground">Ready to elevate your records?</h2>
+          <h2 className="text-4xl md:text-5xl font-brand font-medium mb-6 text-foreground">Run a clinic,<br/><span className="text-[#C2A3A3] italic font-serif">not a beauty room.</span></h2>
           <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-            Join hundreds of skin specialists who have upgraded to a digital notebook they actually love using.
+            Join skin specialists who have traded scattered notes and paper forms for one calm, organised space — and started running their business with confidence, clarity, and control.
           </p>
           <Button asChild size="lg" className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-10 h-16 text-lg shadow-lg shadow-[#C2A3A3]/20">
-            <Link href="/pricing">Start Your 14-Day Free Trial</Link>
+            <Link href="/pricing">Start Your Free Trial</Link>
           </Button>
           <p className="mt-4 text-sm text-muted-foreground">No credit card required to start.</p>
         </div>
