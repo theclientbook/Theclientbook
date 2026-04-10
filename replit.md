@@ -16,6 +16,18 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### The Client Book (`artifacts/the-client-book`)
+- **Type**: react-vite frontend-only website (no backend needed)
+- **Preview path**: `/`
+- **Purpose**: Marketing website for The Client Book — a CRM app for skin specialists
+- **Pages**: Home (`/`), Pricing (`/pricing`), About (`/about`), FAQ (`/faq`)
+- **Brand colors**: #F7F6F4 (cream), #C2A3A3 (dusty rose), #4A4A4A (charcoal)
+- **Fonts**: Inter (logo/brand), Montserrat (body)
+- **Key features**: iPhone mockup, features grid, pricing toggle, accordion FAQ, framer-motion animations
+- **Contacts**: Instagram @theclientbookapp, email hello@theclientbookapp.com
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages

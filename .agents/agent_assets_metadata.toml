@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "jKh-O7B-35NOYOs9B3GW5"
+uri = "file://artifacts/the-client-book/public/images/hero-lifestyle.png"
+type = "image"
+title = "Skin clinic aesthetic lifestyle"
+
+[[generated]]
+id = "xN3QdUkHp0xWe4RkepHVh"
+uri = "file://artifacts/the-client-book/public/images/about-therapist.png"
+type = "image"
+title = "Skin therapist at work"
+
+[[generated]]
+id = "n57sSArUYGkEgZ1-gpQEq"
+uri = "file://artifacts/the-client-book/public/images/testimonial-1.png"
+type = "image"
+title = "Testimonial profile 1"
+
+[[generated]]
+id = "yxgtdTuvzkDCRBEDUs-tx"
+uri = "file://artifacts/the-client-book/public/images/testimonial-2.png"
+type = "image"
+title = "Testimonial profile 2"
+
+[[generated]]
+id = "9ywkQMZeEmUSsvqtrzRCD"
+uri = "file://artifacts/the-client-book/public/images/testimonial-3.png"
+type = "image"
+title = "Testimonial profile 3"

@@ -1,0 +1,79 @@
+import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const navLinks = [
+  { href: "/#features", label: "Features" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQ" },
+];
+
+export function Navbar() {
+  const [location] = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => setIsOpen(!isOpen);
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/40">
+      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <Link href="/" className="flex items-center">
+          <span className="font-brand font-medium tracking-tight text-xl text-foreground">the client book</span>
+        </Link>
+
+        {/* Desktop Nav */}
+        <div className="hidden md:flex items-center space-x-8">
+          <div className="flex items-center space-x-6">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
+                data-testid={`nav-link-${link.label.toLowerCase()}`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+          <Button asChild className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-6 transition-all" data-testid="nav-start-trial-btn">
+            <Link href="/pricing">Start Free Trial</Link>
+          </Button>
+        </div>
+
+        {/* Mobile Toggle */}
+        <button className="md:hidden p-2 text-foreground" onClick={toggleMenu} data-testid="mobile-menu-toggle">
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* Mobile Nav */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="absolute top-20 left-0 right-0 bg-background border-b border-border/40 p-6 flex flex-col space-y-4 md:hidden shadow-lg"
+          >
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="text-base font-medium text-foreground/80 hover:text-foreground py-2 border-b border-border/40"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Button asChild className="w-full bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full mt-4" onClick={() => setIsOpen(false)}>
+              <Link href="/pricing">Start Free Trial</Link>
+            </Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </nav>
+  );
+}
