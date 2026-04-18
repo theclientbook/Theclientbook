@@ -3,7 +3,7 @@ import { motion, type Variants } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { MockupPhone } from "@/components/ui/MockupPhone";
 import { FileText, Users, Image as ImageIcon, Bell, CheckCircle2 } from "lucide-react";
-import splashFacesImg from "@assets/IMG_8626_1776518057776.png";
+import splashImg from "@assets/IMG_8623_1776534113003.jpeg";
 import appIconImg from "@assets/03592303-985F-4457-BED8-EF0D710F657A_1776517034307.png";
 
 function TileIcon({ name }: { name: string }) {
@@ -168,7 +168,7 @@ export default function Home() {
             {/* Soft glow */}
             <div className="absolute inset-0 bg-[#F7F6F4] rounded-full blur-3xl opacity-60 -z-10"></div>
 
-            {/* Left — splash screen (coded phone mockup) */}
+            {/* Left — splash screen iPhone mockup */}
             <motion.div
               initial={{ opacity: 0, x: -32 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -176,64 +176,14 @@ export default function Home() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="relative flex-shrink-0 z-0"
               style={{ rotate: "-4deg" }}
+              data-testid="img-app-splash"
             >
-              <div
-                className="relative rounded-[2.5rem] shadow-2xl border-[5px] border-white overflow-hidden bg-[#2c1f1a]"
-                style={{ width: "230px", height: "466px" }}
-                data-testid="img-app-splash"
-              >
-                {/* Background faces photo */}
-                <div className="absolute inset-0">
-                  <img
-                    src={splashFacesImg}
-                    alt="Build client relationships"
-                    className="absolute w-full h-full object-cover"
-                    style={{ objectPosition: "center 18%" }}
-                  />
-                  {/* Gradient overlay — darker at bottom for text legibility */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                </div>
-
-                {/* Status bar */}
-                <div className="absolute top-0 left-0 right-0 z-10 px-4 pt-3 pb-1 flex items-center justify-between">
-                  <span className="text-[9px] font-semibold text-white">9:41</span>
-                  <div className="flex items-center gap-1">
-                    <svg width="10" height="8" viewBox="0 0 12 9" fill="none">
-                      <rect x="0" y="3" width="2" height="6" rx="0.5" fill="white"/>
-                      <rect x="3" y="2" width="2" height="7" rx="0.5" fill="white"/>
-                      <rect x="6" y="1" width="2" height="8" rx="0.5" fill="white"/>
-                      <rect x="9" y="0" width="2" height="9" rx="0.5" fill="white" opacity="0.4"/>
-                    </svg>
-                    <svg width="10" height="8" viewBox="0 0 14 10" fill="white">
-                      <path d="M7 1.5C9.5 1.5 11.7 2.6 13.2 4.4L14 3.5C12.3 1.3 9.8 0 7 0C4.2 0 1.7 1.3 0 3.5L0.8 4.4C2.3 2.6 4.5 1.5 7 1.5Z"/>
-                      <path d="M7 4.5C8.7 4.5 10.2 5.2 11.3 6.3L12.1 5.4C10.8 4.1 9 3.3 7 3.3C5 3.3 3.2 4.1 1.9 5.4L2.7 6.3C3.8 5.2 5.3 4.5 7 4.5Z"/>
-                      <circle cx="7" cy="8.5" r="1.5"/>
-                    </svg>
-                    <svg width="18" height="8" viewBox="0 0 25 12" fill="none">
-                      <rect x="0" y="1" width="21" height="10" rx="2" stroke="white" strokeWidth="1.2"/>
-                      <rect x="1.5" y="2.5" width="15" height="7" rx="1.2" fill="white"/>
-                      <path d="M22 4.5V7.5C23.1 7.1 23.1 4.9 22 4.5Z" fill="white" opacity="0.4"/>
-                    </svg>
-                  </div>
-                </div>
-
-                {/* Bottom text + CTA */}
-                <div className="absolute bottom-0 left-0 right-0 z-10 px-5 pb-7">
-                  <h3 className="text-white font-brand text-[19px] font-bold leading-snug mb-0.5">
-                    Build client<br/>relationships.
-                  </h3>
-                  <p className="text-white/85 text-sm italic font-serif mb-5">Fill your diary.</p>
-                  <div className="bg-[#C2A3A3]/90 rounded-full py-2.5 text-center">
-                    <span className="text-white text-[11px] font-medium tracking-wide">Start your busier diary</span>
-                  </div>
-                  {/* Bottom nav dots */}
-                  <div className="flex justify-center gap-1.5 mt-4">
-                    <div className="w-1.5 h-1.5 rounded-full bg-white/50" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-white/50" />
-                  </div>
-                </div>
-              </div>
+              <img
+                src={splashImg}
+                alt="Build client relationships. Fill your diary."
+                className="drop-shadow-2xl"
+                style={{ width: "230px", height: "auto" }}
+              />
             </motion.div>
 
             {/* Right — Sarah Johnson client profile (coded to match the new design) */}
