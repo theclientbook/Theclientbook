@@ -21,7 +21,11 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/40">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center">
-          <span className="font-brand font-medium tracking-tight text-xl text-foreground">the client book</span>
+          <span className="text-xl font-sans tracking-tight select-none">
+            <span className="text-[#4A4A4A] font-normal">the </span>
+            <span className="text-[#C2A3A3] font-semibold">client</span>
+            <span className="text-[#4A4A4A] font-normal"> book</span>
+          </span>
         </Link>
 
         {/* Desktop Nav */}

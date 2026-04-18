@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { MockupPhone } from "@/components/ui/MockupPhone";
 import { FileText, Users, Image as ImageIcon, Bell, CheckCircle2 } from "lucide-react";
 import splashImg from "@assets/IMG_8623_1776516489831.png";
+import appIconImg from "@assets/03592303-985F-4457-BED8-EF0D710F657A_1776517034307.png";
 
 function TileIcon({ name }: { name: string }) {
   const cls = "w-5 h-5 text-[#C2A3A3]";
@@ -365,6 +366,71 @@ export default function Home() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Download / Available on Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="bg-[#F7F6F4] rounded-3xl px-8 py-12 md:px-16 flex flex-col md:flex-row items-center gap-8 md:gap-12"
+          >
+            {/* App icon */}
+            <div className="flex-shrink-0">
+              <img
+                src={appIconImg}
+                alt="The Client Book app icon"
+                className="w-24 h-24 rounded-[1.4rem] shadow-lg"
+              />
+            </div>
+
+            {/* Text + badges */}
+            <div className="flex-1 text-center md:text-left">
+              <p className="text-xs font-semibold tracking-widest text-[#C2A3A3] uppercase mb-2">Now available</p>
+              <h2 className="text-2xl md:text-3xl font-brand font-medium text-[#4A4A4A] mb-2">
+                Take your clinic anywhere.
+              </h2>
+              <p className="text-muted-foreground mb-6">
+                Download The Client Book on iOS or Android and manage your clients from wherever you work.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center md:items-start gap-3">
+                {/* App Store badge */}
+                <a
+                  href="#"
+                  className="flex items-center gap-3 bg-[#4A4A4A] text-white rounded-xl px-5 py-3 hover:bg-[#333] transition-colors"
+                  aria-label="Download on the App Store"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                  </svg>
+                  <div className="text-left leading-tight">
+                    <p className="text-[9px] opacity-80 uppercase tracking-wide">Download on the</p>
+                    <p className="text-[15px] font-semibold tracking-tight">App Store</p>
+                  </div>
+                </a>
+
+                {/* Google Play badge */}
+                <a
+                  href="#"
+                  className="flex items-center gap-3 bg-[#4A4A4A] text-white rounded-xl px-5 py-3 hover:bg-[#333] transition-colors"
+                  aria-label="Get it on Google Play"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+                    <path d="M3.18 23.76c.3.17.65.19.97.07l11.65-6.73-2.55-2.55-10.07 9.21zM.5 1.5C.19 1.83 0 2.33 0 3v18c0 .67.19 1.17.51 1.5l.08.07 10.08-10.08v-.24L.58 1.43.5 1.5zM20.25 10.35l-2.87-1.66-2.84 2.84 2.84 2.84 2.89-1.67c.82-.48.82-1.87-.02-2.35zM4.15.17L15.8 6.9l-2.55 2.55L3.18.24C3.5.12 3.85.14 4.15.17z"/>
+                  </svg>
+                  <div className="text-left leading-tight">
+                    <p className="text-[9px] opacity-80 uppercase tracking-wide">Get it on</p>
+                    <p className="text-[15px] font-semibold tracking-tight">Google Play</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
