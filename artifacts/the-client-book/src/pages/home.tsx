@@ -1,7 +1,6 @@
 import { Link } from "wouter";
 import { motion, type Variants } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { MockupPhone } from "@/components/ui/MockupPhone";
 import { FileText, Users, Image as ImageIcon, Bell, CheckCircle2 } from "lucide-react";
 import splashImg from "@assets/IMG_8623_1776534113003.jpeg";
 import appIconImg from "@assets/03592303-985F-4457-BED8-EF0D710F657A_1776517034307.png";
@@ -43,54 +42,38 @@ export default function Home() {
           <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#F7F6F4] rounded-full blur-3xl opacity-50 -translate-y-1/4 translate-x-1/4"></div>
         </div>
         
-        <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center">
-            
-            <motion.div 
-              variants={container}
-              initial="hidden"
-              animate="show"
-              className="flex flex-col space-y-8 max-w-xl"
-            >
-              <motion.div variants={item}>
-                <span className="inline-block py-1 px-3 rounded-full bg-[#F7F6F4] text-[#C2A3A3] text-sm font-medium border border-[#C2A3A3]/20 mb-4">
-                  Built for Skin Specialists
-                </span>
-                <h1 className="text-5xl lg:text-6xl font-brand font-medium tracking-tight text-foreground leading-[1.1]">
-                  Run a clinic,<br/>
-                  <span className="text-[#C2A3A3] italic font-serif">not a beauty room.</span>
-                </h1>
-              </motion.div>
-              
-              <motion.div variants={item}>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  Everything you know about your clients — in one place. No more scattered notes, paper forms, or switching between apps.
-                </p>
-              </motion.div>
-              
-              <motion.div variants={item} className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button asChild size="lg" className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-8 h-14 text-base shadow-md shadow-[#C2A3A3]/20">
-                  <Link href="/pricing">Start Your Free Trial</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="rounded-full px-8 h-14 text-base border-border hover:bg-background/50">
-                  <Link href="/#features">See How It Works</Link>
-                </Button>
-              </motion.div>
+        <div className="max-w-4xl mx-auto px-6 w-full relative z-10 text-center">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="flex flex-col items-center space-y-8"
+          >
+            <motion.div variants={item}>
+              <span className="inline-block py-1 px-3 rounded-full bg-[#F7F6F4] text-[#C2A3A3] text-sm font-medium border border-[#C2A3A3]/20 mb-4">
+                Built for Skin Specialists
+              </span>
+              <h1 className="text-5xl lg:text-6xl font-brand font-medium tracking-tight text-foreground leading-[1.1]">
+                Run a clinic,<br/>
+                <span className="text-[#C2A3A3] italic font-serif">not a beauty room.</span>
+              </h1>
             </motion.div>
 
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative flex justify-center lg:justify-end"
-            >
-              {/* Decorative elements behind phone */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[#F7F6F4] rounded-full z-0 opacity-80"></div>
-              <img src="/images/hero-lifestyle.png" alt="Skin clinic aesthetic" className="absolute top-10 -left-10 w-48 h-48 object-cover rounded-2xl shadow-xl z-0 border-4 border-white opacity-80" />
-              <MockupPhone />
+            <motion.div variants={item} className="max-w-2xl">
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Everything you know about your clients — in one place. No more scattered notes, paper forms, or switching between apps.
+              </p>
             </motion.div>
 
-          </div>
+            <motion.div variants={item} className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
+              <Button asChild size="lg" className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-8 h-14 text-base shadow-md shadow-[#C2A3A3]/20">
+                <Link href="/pricing">Start Your Free Trial</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="rounded-full px-8 h-14 text-base border-border hover:bg-background/50">
+                <Link href="/#features">See How It Works</Link>
+              </Button>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
