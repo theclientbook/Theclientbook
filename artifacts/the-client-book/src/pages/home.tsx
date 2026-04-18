@@ -168,22 +168,42 @@ export default function Home() {
             {/* Soft glow */}
             <div className="absolute inset-0 bg-[#F7F6F4] rounded-full blur-3xl opacity-60 -z-10"></div>
 
-            {/* Left — splash screen iPhone mockup */}
+            {/* Left — splash screen iPhone mockup (black frame) */}
             <motion.div
               initial={{ opacity: 0, x: -32 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="relative flex-shrink-0 z-0"
-              style={{ rotate: "-4deg" }}
+              className="relative flex-shrink-0 z-0 shadow-2xl"
+              style={{ rotate: "-4deg", borderRadius: "2.8rem", overflow: "hidden", width: 230, height: 478, background: "#111" }}
               data-testid="img-app-splash"
             >
-              <img
-                src={splashImg}
-                alt="Build client relationships. Fill your diary."
-                className="drop-shadow-2xl"
-                style={{ width: "230px", height: "auto" }}
-              />
+              {/* Speaker grille */}
+              <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-center" style={{ height: 28, background: "#111" }}>
+                <div className="w-16 h-1 rounded-full bg-[#2a2a2a]" />
+              </div>
+
+              {/* Faces photo — crops out original white chrome; screen content fills frame */}
+              <div className="absolute inset-0 overflow-hidden" style={{ top: 28 }}>
+                <img
+                  src={splashImg}
+                  alt="Build client relationships"
+                  style={{ position: "absolute", width: 264, top: -46, left: -17 }}
+                />
+              </div>
+
+              {/* Status bar overlay */}
+              <div className="absolute left-0 right-0 z-10 flex items-center justify-between px-5" style={{ top: 28, height: 22 }}>
+                <span className="text-[9px] font-semibold text-white">9:41</span>
+                <div className="flex items-center gap-1">
+                  <svg width="10" height="7" viewBox="0 0 12 9" fill="none"><rect x="0" y="3" width="2" height="6" rx="0.5" fill="white"/><rect x="3" y="2" width="2" height="7" rx="0.5" fill="white"/><rect x="6" y="1" width="2" height="8" rx="0.5" fill="white"/><rect x="9" y="0" width="2" height="9" rx="0.5" fill="white" opacity="0.4"/></svg>
+                  <svg width="10" height="7" viewBox="0 0 14 10" fill="white"><path d="M7 1.5C9.5 1.5 11.7 2.6 13.2 4.4L14 3.5C12.3 1.3 9.8 0 7 0C4.2 0 1.7 1.3 0 3.5L0.8 4.4C2.3 2.6 4.5 1.5 7 1.5Z"/><path d="M7 4.5C8.7 4.5 10.2 5.2 11.3 6.3L12.1 5.4C10.8 4.1 9 3.3 7 3.3C5 3.3 3.2 4.1 1.9 5.4L2.7 6.3C3.8 5.2 5.3 4.5 7 4.5Z"/><circle cx="7" cy="8.5" r="1.5"/></svg>
+                  <svg width="18" height="7" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="2" stroke="white" strokeWidth="1.2"/><rect x="1.5" y="2.5" width="15" height="7" rx="1.2" fill="white"/><path d="M22 4.5V7.5C23.1 7.1 23.1 4.9 22 4.5Z" fill="white" opacity="0.4"/></svg>
+                </div>
+              </div>
+
+              {/* Home indicator */}
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-20 h-1 rounded-full bg-white/30 z-20" />
             </motion.div>
 
             {/* Right — Sarah Johnson client profile (coded to match the new design) */}
@@ -192,7 +212,7 @@ export default function Home() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-              className="relative flex-shrink-0 z-10 rounded-[2.5rem] shadow-2xl border-[5px] border-white bg-[#F7F6F4] overflow-hidden"
+              className="relative flex-shrink-0 z-10 rounded-[2.5rem] shadow-2xl border-[5px] border-black bg-[#F7F6F4] overflow-hidden"
               style={{ width: "230px" }}
               data-testid="img-app-profile"
             >
