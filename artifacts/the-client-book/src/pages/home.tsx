@@ -3,6 +3,7 @@ import { motion, type Variants } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { MockupPhone } from "@/components/ui/MockupPhone";
 import { FileText, Users, Image as ImageIcon, Bell, CheckCircle2 } from "lucide-react";
+import appMockupImg from "@assets/IMG_8621_1776515469798.png";
 
 export default function Home() {
   const container: Variants = {
@@ -129,6 +130,44 @@ export default function Home() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* App Mockup Showcase */}
+      <section className="py-20 bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="text-center max-w-2xl mx-auto mb-14"
+          >
+            <h2 className="text-3xl md:text-4xl font-brand font-medium mb-4 text-foreground">
+              See it in action.
+            </h2>
+            <p className="text-muted-foreground text-lg">
+              A calm, clean space for every client — exactly how your clinic should feel.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="flex justify-center"
+          >
+            <div className="relative">
+              <div className="absolute inset-0 -m-10 bg-[#F7F6F4] rounded-full blur-3xl opacity-60 -z-10"></div>
+              <img
+                src={appMockupImg}
+                alt="The Client Book app showing client relationship and profile screens"
+                className="w-full max-w-xl lg:max-w-2xl drop-shadow-2xl"
+                data-testid="img-app-mockup"
+              />
+            </div>
+          </motion.div>
         </div>
       </section>
 
