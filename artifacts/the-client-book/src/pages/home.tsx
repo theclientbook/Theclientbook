@@ -3,7 +3,7 @@ import { motion, type Variants } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { MockupPhone } from "@/components/ui/MockupPhone";
 import { FileText, Users, Image as ImageIcon, Bell, CheckCircle2 } from "lucide-react";
-import appFacesImg from "@assets/IMG_8621_1776515469798.png";
+import splashImg from "@assets/IMG_8623_1776516489831.png";
 
 function TileIcon({ name }: { name: string }) {
   const cls = "w-5 h-5 text-[#C2A3A3]";
@@ -167,22 +167,37 @@ export default function Home() {
             {/* Soft glow */}
             <div className="absolute inset-0 bg-[#F7F6F4] rounded-full blur-3xl opacity-60 -z-10"></div>
 
-            {/* Left — faces phone (IMG_8621 is a promo composite; clip top/bottom chrome) */}
+            {/* Left — splash screen phone (IMG_8623 is a Figma prototype screenshot;
+                crop the device chrome and show just the white phone frame with faces) */}
             <motion.div
               initial={{ opacity: 0, x: -32 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="relative flex-shrink-0 overflow-hidden rounded-[2rem] shadow-2xl"
-              style={{ rotate: "-4deg", width: "260px" }}
+              className="relative flex-shrink-0"
+              style={{ rotate: "-4deg" }}
             >
-              <img
-                src={appFacesImg}
-                alt="The Client Book — Build client relationships, Fill your diary"
-                className="w-full block"
-                style={{ marginTop: "-18%", marginBottom: "-14%" }}
-                data-testid="img-app-faces"
-              />
+              {/*
+                IMG_8623 is 471×1021px (iPhone screenshot of a Figma prototype).
+                The white phone frame sits at approx:
+                  x: 7%–93% (33–438px), y: 17%–88% (173–898px)
+                At display width 280px (scale ≈ 0.594×):
+                  phone left  = 20px  → image left offset = -20px
+                  phone top   = 103px → image top offset  = -103px
+                  phone width = ~241px, height = ~431px
+              */}
+              <div
+                className="relative overflow-hidden drop-shadow-2xl"
+                style={{ width: "238px", height: "372px", borderRadius: "2rem" }}
+              >
+                <img
+                  src={splashImg}
+                  alt="The Client Book splash — Build client relationships, Fill your diary"
+                  className="absolute"
+                  style={{ width: "280px", top: "-108px", left: "-18px" }}
+                  data-testid="img-app-splash"
+                />
+              </div>
             </motion.div>
 
             {/* Right — Sarah Johnson client profile (coded to match the new design) */}
