@@ -505,9 +505,8 @@ export default function Home() {
             </p>
           </div>
           <Button asChild size="lg" className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-10 h-16 text-lg shadow-lg shadow-[#C2A3A3]/20">
-            <Link href="/pricing">Start Your Free Trial</Link>
+            <Link href="/pricing">Start Membership</Link>
           </Button>
-          <p className="mt-4 text-sm text-muted-foreground">No credit card required to start.</p>
         </div>
       </section>
 
