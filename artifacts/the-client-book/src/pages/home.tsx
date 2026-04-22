@@ -83,10 +83,12 @@ export default function Home() {
               initial={{ opacity: 0, x: 32 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:flex justify-center items-center relative"
-              style={{ height: 520 }}
+              className="flex justify-center items-center relative h-[370px] lg:h-[520px]"
             >
               <div className="absolute inset-0 bg-[#F7F6F4] rounded-full blur-3xl opacity-60 -z-10"></div>
+
+              {/* Inner wrapper — scales down on mobile */}
+              <div className="absolute inset-0 flex justify-center items-center scale-[0.71] lg:scale-100">
 
               {/* Splash phone — fanned left (behind) */}
               <div
@@ -181,6 +183,8 @@ export default function Home() {
                   ))}
                 </div>
               </div>
+
+              </div>{/* end inner scale wrapper */}
             </motion.div>
 
           </div>
