@@ -253,10 +253,10 @@ export default function Home() {
             className="text-center max-w-2xl mx-auto mb-14"
           >
             <h2 className="text-3xl md:text-4xl font-brand font-medium mb-4 text-foreground">
-              See it in action.
+              Inside The Client Book.
             </h2>
             <p className="text-muted-foreground text-lg">
-              A calm, clean space for every client — exactly how your clinic should feel.
+              See how your entire client workflow comes together.
             </p>
           </motion.div>
 
