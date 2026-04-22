@@ -480,8 +480,8 @@ export default function Home() {
             <p className="text-xl text-muted-foreground">
               When everything about your clients is in one place, your treatments become more precise, your results more consistent and your business more organised.
             </p>
-            <p className="text-xl font-semibold text-[#4A4A4A]">
-              This isn't just about notes — it's about running your clinic <span className="text-[#C2A3A3]">properly.</span>
+            <p className="text-2xl font-serif italic text-[#C2A3A3]">
+              This isn't just about notes — it's about running your clinic properly.
             </p>
           </div>
           <Button asChild size="lg" className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-10 h-16 text-lg shadow-lg shadow-[#C2A3A3]/20">
