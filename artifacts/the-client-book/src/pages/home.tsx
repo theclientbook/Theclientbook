@@ -80,7 +80,7 @@ export default function Home() {
       {/* Features Grid */}
       <section id="features" className="py-24 bg-[#F7F6F4] relative">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-left max-w-2xl mx-auto mb-16">
             <p className="text-4xl md:text-5xl leading-tight mb-4">
               <span className="font-bold text-[#4A4A4A] block">Your clients.</span>
               <span className="font-normal italic text-[#C2A3A3] block">beautifully</span>
