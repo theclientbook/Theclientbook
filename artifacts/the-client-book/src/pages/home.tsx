@@ -98,7 +98,7 @@ export default function Home() {
                   transform: "rotate(-9deg) translateX(-55px)",
                   transformOrigin: "bottom center",
                   zIndex: 0,
-                  boxShadow: "0 25px 60px -10px rgba(0,0,0,0.35)"
+                  boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.3), 0 30px 60px rgba(0,0,0,0.35), 0 8px 20px rgba(0,0,0,0.2)"
                 }}
               >
                 <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-center" style={{ height: 28, background: "#111" }}>
@@ -120,13 +120,14 @@ export default function Home() {
 
               {/* Profile phone — fanned right (front) */}
               <div
-                className="absolute rounded-[2.5rem] border-[5px] border-black bg-[#F7F6F4] overflow-hidden"
+                className="absolute rounded-[2.5rem] bg-[#F7F6F4] overflow-hidden"
                 style={{
                   width: 220,
                   transform: "rotate(9deg) translateX(55px)",
                   transformOrigin: "bottom center",
                   zIndex: 10,
-                  boxShadow: "0 25px 60px -10px rgba(0,0,0,0.30)"
+                  border: "2.5px solid #1c1c1e",
+                  boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.12), 0 0 0 1px rgba(0,0,0,0.25), 0 30px 60px rgba(0,0,0,0.28), 0 8px 20px rgba(0,0,0,0.15)"
                 }}
               >
                 <div className="flex items-center justify-between px-4 pt-3 pb-1 bg-[#F7F6F4]">
@@ -269,8 +270,12 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
-                className="relative flex-shrink-0 rounded-[2.2rem] shadow-xl border-[4px] border-black bg-[#F7F6F4] overflow-hidden"
-                style={{ width: "165px" }}
+                className="relative flex-shrink-0 rounded-[2.2rem] bg-[#F7F6F4] overflow-hidden"
+                style={{
+                  width: "165px",
+                  border: "2px solid #1c1c1e",
+                  boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.12), 0 0 0 1px rgba(0,0,0,0.2), 0 20px 40px rgba(0,0,0,0.22), 0 6px 14px rgba(0,0,0,0.12)"
+                }}
               >
                 <div className="flex items-center justify-between px-3 pt-2.5 pb-1 bg-[#F7F6F4]">
                   <span className="text-[8px] font-semibold text-[#4A4A4A]">9:41</span>
