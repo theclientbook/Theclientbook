@@ -60,10 +60,8 @@ export default function Home() {
             </motion.div>
 
             <motion.div variants={item} className="max-w-2xl">
-              <p className="text-2xl md:text-3xl leading-snug">
-                <span className="font-bold text-[#4A4A4A]">Your clients.</span>{" "}
-                <span className="font-normal italic text-[#C2A3A3]">Beautifully</span>{" "}
-                <span className="font-bold text-[#4A4A4A]">organised.</span>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Everything you know about your clients — in one place. No more scattered notes, paper forms, or switching between apps.
               </p>
             </motion.div>
 
