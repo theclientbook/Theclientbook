@@ -504,7 +504,7 @@ export default function Home() {
               This isn't just about notes — it's about running your clinic properly.
             </p>
           </div>
-          <Button asChild size="lg" className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-10 h-16 text-lg shadow-lg shadow-[#C2A3A3]/20">
+          <Button asChild size="lg" className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-10 h-16 text-lg" style={{ boxShadow: "0 0 24px 6px rgba(194,163,163,0.45), 0 8px 24px rgba(194,163,163,0.3)" }}>
             <Link href="/pricing">Start Membership</Link>
           </Button>
         </div>
