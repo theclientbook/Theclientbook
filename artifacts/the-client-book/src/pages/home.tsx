@@ -70,7 +70,7 @@ export default function Home() {
 
               <motion.div variants={item} className="flex flex-col sm:flex-row gap-4">
                 <Button asChild size="lg" className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-8 h-14 text-base shadow-md shadow-[#C2A3A3]/20">
-                  <Link href="/pricing">Access The Client Book</Link>
+                  <Link href="/pricing">Join The Client Book</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-full px-8 h-14 text-base border-border hover:bg-background/50">
                   <Link href="/#features">See How It Works</Link>

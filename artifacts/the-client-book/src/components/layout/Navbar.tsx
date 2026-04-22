@@ -43,7 +43,7 @@ export function Navbar() {
             ))}
           </div>
           <Button asChild className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-6 transition-all" data-testid="nav-start-trial-btn">
-            <Link href="/pricing">Access The Client Book</Link>
+            <Link href="/pricing">Join The Client Book</Link>
           </Button>
         </div>
 
@@ -73,7 +73,7 @@ export function Navbar() {
               </Link>
             ))}
             <Button asChild className="w-full bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full mt-4" onClick={() => setIsOpen(false)}>
-              <Link href="/pricing">Access The Client Book</Link>
+              <Link href="/pricing">Join The Client Book</Link>
             </Button>
           </motion.div>
         )}
