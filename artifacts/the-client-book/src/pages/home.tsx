@@ -60,14 +60,16 @@ export default function Home() {
             </motion.div>
 
             <motion.div variants={item} className="max-w-2xl">
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Everything you know about your clients — in one place. No more scattered notes, paper forms, or switching between apps.
+              <p className="text-2xl md:text-3xl leading-snug">
+                <span className="font-bold text-[#4A4A4A]">Your clients.</span>{" "}
+                <span className="font-normal italic text-[#C2A3A3]">Beautifully</span>{" "}
+                <span className="font-bold text-[#4A4A4A]">organised.</span>
               </p>
             </motion.div>
 
             <motion.div variants={item} className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
               <Button asChild size="lg" className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-8 h-14 text-base shadow-md shadow-[#C2A3A3]/20">
-                <Link href="/pricing">Start Your Free Trial</Link>
+                <Link href="/pricing">Access The Client Book</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-full px-8 h-14 text-base border-border hover:bg-background/50">
                 <Link href="/#features">See How It Works</Link>
@@ -81,8 +83,7 @@ export default function Home() {
       <section id="features" className="py-24 bg-[#F7F6F4] relative">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-brand font-medium mb-4 text-foreground">Everything you know about your clients — in one place.</h2>
-            <p className="text-muted-foreground text-lg">No fluff. No complexity. Just exactly what a skin specialist needs, every single day.</p>
+            <p className="text-muted-foreground text-lg">The all-in-one CRM built for skin specialists. Manage clients, appointments, forms and tasks — all in one elegant app.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
