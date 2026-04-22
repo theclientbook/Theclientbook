@@ -37,43 +37,137 @@ export default function Home() {
     <main className="w-full flex flex-col min-h-screen pt-20">
       
       {/* Hero Section */}
-      <section className="relative w-full py-20 lg:py-32 overflow-hidden flex items-center bg-white">
+      <section className="relative w-full py-16 lg:py-24 overflow-hidden flex items-center bg-white">
         <div className="absolute inset-0 z-0">
           <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#F7F6F4] rounded-full blur-3xl opacity-50 -translate-y-1/4 translate-x-1/4"></div>
         </div>
-        
-        <div className="max-w-4xl mx-auto px-6 w-full relative z-10 text-center">
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="show"
-            className="flex flex-col items-center space-y-8"
-          >
-            <motion.div variants={item}>
-              <span className="inline-block py-1 px-3 rounded-full bg-[#F7F6F4] text-[#C2A3A3] text-sm font-medium border border-[#C2A3A3]/20 mb-4">
-                Built for Skin Specialists
-              </span>
-              <h1 className="text-5xl lg:text-6xl font-brand font-medium tracking-tight text-foreground leading-[1.1]">
-                Run a clinic,<br/>
-                <span className="text-[#C2A3A3] italic font-serif">not a beauty room.</span>
-              </h1>
+
+        <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            {/* Left — text */}
+            <motion.div
+              variants={container}
+              initial="hidden"
+              animate="show"
+              className="flex flex-col space-y-8"
+            >
+              <motion.div variants={item}>
+                <span className="inline-block py-1 px-3 rounded-full bg-[#F7F6F4] text-[#C2A3A3] text-sm font-medium border border-[#C2A3A3]/20 mb-4">
+                  Built for Skin Specialists
+                </span>
+                <h1 className="text-5xl lg:text-6xl font-brand font-medium tracking-tight text-foreground leading-[1.1]">
+                  Run a clinic,<br/>
+                  <span className="text-[#C2A3A3] italic font-serif">not a beauty room.</span>
+                </h1>
+              </motion.div>
+
+              <motion.div variants={item} className="max-w-lg">
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  Everything you know about your clients — in one place. No more scattered notes, paper forms, or switching between apps.
+                </p>
+              </motion.div>
+
+              <motion.div variants={item} className="flex flex-col sm:flex-row gap-4">
+                <Button asChild size="lg" className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-8 h-14 text-base shadow-md shadow-[#C2A3A3]/20">
+                  <Link href="/pricing">Access The Client Book</Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="rounded-full px-8 h-14 text-base border-border hover:bg-background/50">
+                  <Link href="/#features">See How It Works</Link>
+                </Button>
+              </motion.div>
             </motion.div>
 
-            <motion.div variants={item} className="max-w-2xl">
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Everything you know about your clients — in one place. No more scattered notes, paper forms, or switching between apps.
-              </p>
+            {/* Right — phone mockups */}
+            <motion.div
+              initial={{ opacity: 0, x: 32 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="hidden lg:flex justify-center items-end gap-5 relative"
+            >
+              <div className="absolute inset-0 bg-[#F7F6F4] rounded-full blur-3xl opacity-60 -z-10"></div>
+
+              {/* Splash phone */}
+              <div
+                className="relative flex-shrink-0 shadow-2xl"
+                style={{ borderRadius: "2.8rem", overflow: "hidden", width: 210, height: 436, background: "#111", marginBottom: 24 }}
+              >
+                <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-center" style={{ height: 28, background: "#111" }}>
+                  <div className="w-16 h-1 rounded-full bg-[#2a2a2a]" />
+                </div>
+                <div className="absolute inset-0 overflow-hidden" style={{ top: 28 }}>
+                  <img src={splashImg} alt="Build client relationships" style={{ position: "absolute", width: 244, top: -42, left: -17 }} />
+                </div>
+                <div className="absolute left-0 right-0 z-10 flex items-center justify-between px-5" style={{ top: 28, height: 22 }}>
+                  <span className="text-[9px] font-semibold text-white">9:41</span>
+                  <div className="flex items-center gap-1">
+                    <svg width="10" height="7" viewBox="0 0 12 9" fill="none"><rect x="0" y="3" width="2" height="6" rx="0.5" fill="white"/><rect x="3" y="2" width="2" height="7" rx="0.5" fill="white"/><rect x="6" y="1" width="2" height="8" rx="0.5" fill="white"/><rect x="9" y="0" width="2" height="9" rx="0.5" fill="white" opacity="0.4"/></svg>
+                    <svg width="10" height="7" viewBox="0 0 14 10" fill="white"><path d="M7 1.5C9.5 1.5 11.7 2.6 13.2 4.4L14 3.5C12.3 1.3 9.8 0 7 0C4.2 0 1.7 1.3 0 3.5L0.8 4.4C2.3 2.6 4.5 1.5 7 1.5Z"/><path d="M7 4.5C8.7 4.5 10.2 5.2 11.3 6.3L12.1 5.4C10.8 4.1 9 3.3 7 3.3C5 3.3 3.2 4.1 1.9 5.4L2.7 6.3C3.8 5.2 5.3 4.5 7 4.5Z"/><circle cx="7" cy="8.5" r="1.5"/></svg>
+                    <svg width="18" height="7" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="2" stroke="white" strokeWidth="1.2"/><rect x="1.5" y="2.5" width="15" height="7" rx="1.2" fill="white"/><path d="M22 4.5V7.5C23.1 7.1 23.1 4.9 22 4.5Z" fill="white" opacity="0.4"/></svg>
+                  </div>
+                </div>
+                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-20 h-1 rounded-full bg-white/30 z-20" />
+              </div>
+
+              {/* Profile phone */}
+              <div
+                className="relative flex-shrink-0 rounded-[2.5rem] shadow-2xl border-[5px] border-black bg-[#F7F6F4] overflow-hidden"
+                style={{ width: "210px" }}
+              >
+                <div className="flex items-center justify-between px-4 pt-3 pb-1 bg-[#F7F6F4]">
+                  <span className="text-[9px] font-semibold text-[#4A4A4A]">9:41</span>
+                  <div className="flex items-center gap-1">
+                    <svg width="10" height="8" viewBox="0 0 12 9" fill="none"><rect x="0" y="3" width="2" height="6" rx="0.5" fill="#4A4A4A"/><rect x="3" y="2" width="2" height="7" rx="0.5" fill="#4A4A4A"/><rect x="6" y="1" width="2" height="8" rx="0.5" fill="#4A4A4A"/><rect x="9" y="0" width="2" height="9" rx="0.5" fill="#4A4A4A" opacity="0.3"/></svg>
+                    <svg width="10" height="8" viewBox="0 0 14 10" fill="#4A4A4A"><path d="M7 1.5C9.5 1.5 11.7 2.6 13.2 4.4L14 3.5C12.3 1.3 9.8 0 7 0C4.2 0 1.7 1.3 0 3.5L0.8 4.4C2.3 2.6 4.5 1.5 7 1.5Z"/><path d="M7 4.5C8.7 4.5 10.2 5.2 11.3 6.3L12.1 5.4C10.8 4.1 9 3.3 7 3.3C5 3.3 3.2 4.1 1.9 5.4L2.7 6.3C3.8 5.2 5.3 4.5 7 4.5Z"/><circle cx="7" cy="8.5" r="1.5"/></svg>
+                    <svg width="18" height="8" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="2" stroke="#4A4A4A" strokeWidth="1.2"/><rect x="1.5" y="2.5" width="15" height="7" rx="1.2" fill="#4A4A4A"/><path d="M22 4.5V7.5C23.1 7.1 23.1 4.9 22 4.5Z" fill="#4A4A4A" opacity="0.4"/></svg>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between px-4 py-1">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C2A3A3" strokeWidth="2" strokeLinecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                  <span className="text-[9px] font-semibold tracking-widest text-[#4A4A4A] uppercase">Client Profile</span>
+                  <span className="text-[9px] font-semibold text-[#C2A3A3]">Edit</span>
+                </div>
+                <div className="flex flex-col items-center pt-3 pb-3">
+                  <div className="w-14 h-14 rounded-full bg-[#C2A3A3] flex items-center justify-center mb-2 shadow-sm">
+                    <span className="text-white font-semibold text-base tracking-wide">SJ</span>
+                  </div>
+                  <p className="font-brand text-[17px] font-medium text-[#4A4A4A] leading-tight">Sarah Johnson</p>
+                  <p className="text-[8px] tracking-widest text-[#C2A3A3] uppercase mt-0.5">Member Since 2021</p>
+                </div>
+                <div className="mx-3 mb-3 bg-[#C2A3A3] rounded-xl px-3 py-2.5 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="w-5 h-5 rounded-full bg-white/30 flex items-center justify-center">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-semibold text-white leading-none">Important Notes</p>
+                      <p className="text-[8px] text-white/80 mt-0.5">Allergies, alerts &amp; key info</p>
+                    </div>
+                  </div>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+                <div className="grid grid-cols-2 gap-2 px-3 pb-4">
+                  {[
+                    { icon: "user", label: "Personal Info", sub: "" },
+                    { icon: "file", label: "Consultation Form", sub: "" },
+                    { icon: "heart", label: "Relationship Notes", sub: "GIFTS & MILESTONES" },
+                    { icon: "clipboard", label: "Treatment History", sub: "SESSION NOTES" },
+                    { icon: "image", label: "Photos", sub: "BEFORE & AFTERS" },
+                    { icon: "clock", label: "AM/PM Routine", sub: "DAILY REGIMEN" },
+                  ].map(({ icon, label, sub }) => (
+                    <div key={label} className="bg-white rounded-2xl p-3 flex flex-col gap-1.5 shadow-sm">
+                      <TileIcon name={icon} />
+                      <div>
+                        <p className="text-[9px] font-semibold text-[#4A4A4A] leading-tight">{label}</p>
+                        {sub && <p className="text-[7px] text-[#C2A3A3] tracking-wider uppercase mt-0.5">{sub}</p>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </motion.div>
 
-            <motion.div variants={item} className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
-              <Button asChild size="lg" className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-8 h-14 text-base shadow-md shadow-[#C2A3A3]/20">
-                <Link href="/pricing">Access The Client Book</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="rounded-full px-8 h-14 text-base border-border hover:bg-background/50">
-                <Link href="/#features">See How It Works</Link>
-              </Button>
-            </motion.div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -83,7 +177,7 @@ export default function Home() {
           <div className="text-left max-w-2xl mx-auto mb-16">
             <p className="text-4xl md:text-5xl leading-tight mb-4">
               <span className="font-bold text-[#4A4A4A] block">Your clients.</span>
-              <span className="font-normal italic text-[#C2A3A3] block">beautifully</span>
+              <span className="font-normal italic text-[#C2A3A3] block">Beautifully</span>
               <span className="font-bold text-[#4A4A4A] block">organised.</span>
             </p>
             <p className="text-muted-foreground text-lg">The all-in-one CRM built for skin specialists. Manage clients, appointments, forms and tasks — all in one elegant app.</p>
@@ -151,118 +245,70 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="flex justify-center items-center gap-6 md:gap-10 relative">
-            {/* Soft glow */}
-            <div className="absolute inset-0 bg-[#F7F6F4] rounded-full blur-3xl opacity-60 -z-10"></div>
-
-            {/* Left — splash screen iPhone mockup (black frame) */}
-            <motion.div
-              initial={{ opacity: 0, x: -32 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="relative flex-shrink-0 z-0 shadow-2xl"
-              style={{ rotate: "-4deg", borderRadius: "2.8rem", overflow: "hidden", width: 230, height: 478, background: "#111" }}
-              data-testid="img-app-splash"
-            >
-              {/* Speaker grille */}
-              <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-center" style={{ height: 28, background: "#111" }}>
-                <div className="w-16 h-1 rounded-full bg-[#2a2a2a]" />
-              </div>
-
-              {/* Faces photo — crops out original white chrome; screen content fills frame */}
-              <div className="absolute inset-0 overflow-hidden" style={{ top: 28 }}>
-                <img
-                  src={splashImg}
-                  alt="Build client relationships"
-                  style={{ position: "absolute", width: 264, top: -46, left: -17 }}
-                />
-              </div>
-
-              {/* Status bar overlay */}
-              <div className="absolute left-0 right-0 z-10 flex items-center justify-between px-5" style={{ top: 28, height: 22 }}>
-                <span className="text-[9px] font-semibold text-white">9:41</span>
-                <div className="flex items-center gap-1">
-                  <svg width="10" height="7" viewBox="0 0 12 9" fill="none"><rect x="0" y="3" width="2" height="6" rx="0.5" fill="white"/><rect x="3" y="2" width="2" height="7" rx="0.5" fill="white"/><rect x="6" y="1" width="2" height="8" rx="0.5" fill="white"/><rect x="9" y="0" width="2" height="9" rx="0.5" fill="white" opacity="0.4"/></svg>
-                  <svg width="10" height="7" viewBox="0 0 14 10" fill="white"><path d="M7 1.5C9.5 1.5 11.7 2.6 13.2 4.4L14 3.5C12.3 1.3 9.8 0 7 0C4.2 0 1.7 1.3 0 3.5L0.8 4.4C2.3 2.6 4.5 1.5 7 1.5Z"/><path d="M7 4.5C8.7 4.5 10.2 5.2 11.3 6.3L12.1 5.4C10.8 4.1 9 3.3 7 3.3C5 3.3 3.2 4.1 1.9 5.4L2.7 6.3C3.8 5.2 5.3 4.5 7 4.5Z"/><circle cx="7" cy="8.5" r="1.5"/></svg>
-                  <svg width="18" height="7" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="2" stroke="white" strokeWidth="1.2"/><rect x="1.5" y="2.5" width="15" height="7" rx="1.2" fill="white"/><path d="M22 4.5V7.5C23.1 7.1 23.1 4.9 22 4.5Z" fill="white" opacity="0.4"/></svg>
-                </div>
-              </div>
-
-              {/* Home indicator */}
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-20 h-1 rounded-full bg-white/30 z-20" />
-            </motion.div>
-
-            {/* Right — Sarah Johnson client profile (coded to match the new design) */}
-            <motion.div
-              initial={{ opacity: 0, x: 32 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-              className="relative flex-shrink-0 z-10 rounded-[2.5rem] shadow-2xl border-[5px] border-black bg-[#F7F6F4] overflow-hidden"
-              style={{ width: "230px" }}
-              data-testid="img-app-profile"
-            >
-              {/* Phone status bar */}
-              <div className="flex items-center justify-between px-4 pt-3 pb-1 bg-[#F7F6F4]">
-                <span className="text-[9px] font-semibold text-[#4A4A4A]">9:41</span>
-                <div className="flex items-center gap-1">
-                  <svg width="10" height="8" viewBox="0 0 12 9" fill="none"><rect x="0" y="3" width="2" height="6" rx="0.5" fill="#4A4A4A"/><rect x="3" y="2" width="2" height="7" rx="0.5" fill="#4A4A4A"/><rect x="6" y="1" width="2" height="8" rx="0.5" fill="#4A4A4A"/><rect x="9" y="0" width="2" height="9" rx="0.5" fill="#4A4A4A" opacity="0.3"/></svg>
-                  <svg width="10" height="8" viewBox="0 0 14 10" fill="#4A4A4A"><path d="M7 1.5C9.5 1.5 11.7 2.6 13.2 4.4L14 3.5C12.3 1.3 9.8 0 7 0C4.2 0 1.7 1.3 0 3.5L0.8 4.4C2.3 2.6 4.5 1.5 7 1.5Z"/><path d="M7 4.5C8.7 4.5 10.2 5.2 11.3 6.3L12.1 5.4C10.8 4.1 9 3.3 7 3.3C5 3.3 3.2 4.1 1.9 5.4L2.7 6.3C3.8 5.2 5.3 4.5 7 4.5Z"/><circle cx="7" cy="8.5" r="1.5"/></svg>
-                  <svg width="18" height="8" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="2" stroke="#4A4A4A" strokeWidth="1.2"/><rect x="1.5" y="2.5" width="15" height="7" rx="1.2" fill="#4A4A4A"/><path d="M22 4.5V7.5C23.1 7.1 23.1 4.9 22 4.5Z" fill="#4A4A4A" opacity="0.4"/></svg>
-                </div>
-              </div>
-
-              {/* Nav row */}
-              <div className="flex items-center justify-between px-4 py-1">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C2A3A3" strokeWidth="2" strokeLinecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-                <span className="text-[9px] font-semibold tracking-widest text-[#4A4A4A] uppercase">Client Profile</span>
-                <span className="text-[9px] font-semibold text-[#C2A3A3]">Edit</span>
-              </div>
-
-              {/* Avatar + name */}
-              <div className="flex flex-col items-center pt-3 pb-3">
-                <div className="w-14 h-14 rounded-full bg-[#C2A3A3] flex items-center justify-center mb-2 shadow-sm">
-                  <span className="text-white font-semibold text-base tracking-wide">SJ</span>
-                </div>
-                <p className="font-brand text-[17px] font-medium text-[#4A4A4A] leading-tight">Sarah Johnson</p>
-                <p className="text-[8px] tracking-widest text-[#C2A3A3] uppercase mt-0.5">Member Since 2021</p>
-              </div>
-
-              {/* Important Notes banner */}
-              <div className="mx-3 mb-3 bg-[#C2A3A3] rounded-xl px-3 py-2.5 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="w-5 h-5 rounded-full bg-white/30 flex items-center justify-center">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-semibold text-white leading-none">Important Notes</p>
-                    <p className="text-[8px] text-white/80 mt-0.5">Allergies, alerts &amp; key info</p>
+          <div className="flex justify-center items-stretch gap-4 relative overflow-x-auto pb-2">
+            <div className="absolute inset-0 bg-[#F7F6F4] rounded-full blur-3xl opacity-40 -z-10"></div>
+            {[0, 1, 2, 3].map((i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
+                className="relative flex-shrink-0 rounded-[2.2rem] shadow-xl border-[4px] border-black bg-[#F7F6F4] overflow-hidden"
+                style={{ width: "165px" }}
+              >
+                <div className="flex items-center justify-between px-3 pt-2.5 pb-1 bg-[#F7F6F4]">
+                  <span className="text-[8px] font-semibold text-[#4A4A4A]">9:41</span>
+                  <div className="flex items-center gap-1">
+                    <svg width="9" height="7" viewBox="0 0 12 9" fill="none"><rect x="0" y="3" width="2" height="6" rx="0.5" fill="#4A4A4A"/><rect x="3" y="2" width="2" height="7" rx="0.5" fill="#4A4A4A"/><rect x="6" y="1" width="2" height="8" rx="0.5" fill="#4A4A4A"/><rect x="9" y="0" width="2" height="9" rx="0.5" fill="#4A4A4A" opacity="0.3"/></svg>
+                    <svg width="9" height="7" viewBox="0 0 14 10" fill="#4A4A4A"><path d="M7 1.5C9.5 1.5 11.7 2.6 13.2 4.4L14 3.5C12.3 1.3 9.8 0 7 0C4.2 0 1.7 1.3 0 3.5L0.8 4.4C2.3 2.6 4.5 1.5 7 1.5Z"/><path d="M7 4.5C8.7 4.5 10.2 5.2 11.3 6.3L12.1 5.4C10.8 4.1 9 3.3 7 3.3C5 3.3 3.2 4.1 1.9 5.4L2.7 6.3C3.8 5.2 5.3 4.5 7 4.5Z"/><circle cx="7" cy="8.5" r="1.5"/></svg>
+                    <svg width="16" height="7" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="2" stroke="#4A4A4A" strokeWidth="1.2"/><rect x="1.5" y="2.5" width="15" height="7" rx="1.2" fill="#4A4A4A"/><path d="M22 4.5V7.5C23.1 7.1 23.1 4.9 22 4.5Z" fill="#4A4A4A" opacity="0.4"/></svg>
                   </div>
                 </div>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round"><path d="M9 18l6-6-6-6"/></svg>
-              </div>
-
-              {/* 2×3 grid of tiles */}
-              <div className="grid grid-cols-2 gap-2 px-3 pb-4">
-                {[
-                  { icon: "user", label: "Personal Info", sub: "" },
-                  { icon: "file", label: "Consultation Form", sub: "" },
-                  { icon: "heart", label: "Relationship Notes", sub: "GIFTS & MILESTONES" },
-                  { icon: "clipboard", label: "Treatment History", sub: "SESSION NOTES" },
-                  { icon: "image", label: "Photos", sub: "BEFORE & AFTERS" },
-                  { icon: "clock", label: "AM/PM Routine", sub: "DAILY REGIMEN" },
-                ].map(({ icon, label, sub }) => (
-                  <div key={label} className="bg-white rounded-2xl p-3 flex flex-col gap-1.5 shadow-sm">
-                    <TileIcon name={icon} />
+                <div className="flex items-center justify-between px-3 py-1">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C2A3A3" strokeWidth="2" strokeLinecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                  <span className="text-[8px] font-semibold tracking-widest text-[#4A4A4A] uppercase">Client Profile</span>
+                  <span className="text-[8px] font-semibold text-[#C2A3A3]">Edit</span>
+                </div>
+                <div className="flex flex-col items-center pt-2 pb-2">
+                  <div className="w-11 h-11 rounded-full bg-[#C2A3A3] flex items-center justify-center mb-1.5 shadow-sm">
+                    <span className="text-white font-semibold text-sm tracking-wide">SJ</span>
+                  </div>
+                  <p className="font-brand text-[13px] font-medium text-[#4A4A4A] leading-tight">Sarah Johnson</p>
+                  <p className="text-[7px] tracking-widest text-[#C2A3A3] uppercase mt-0.5">Member Since 2021</p>
+                </div>
+                <div className="mx-2.5 mb-2.5 bg-[#C2A3A3] rounded-xl px-2.5 py-2 flex items-center justify-between">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-4 h-4 rounded-full bg-white/30 flex items-center justify-center">
+                      <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
                     <div>
-                      <p className="text-[9px] font-semibold text-[#4A4A4A] leading-tight">{label}</p>
-                      {sub && <p className="text-[7px] text-[#C2A3A3] tracking-wider uppercase mt-0.5">{sub}</p>}
+                      <p className="text-[9px] font-semibold text-white leading-none">Important Notes</p>
+                      <p className="text-[7px] text-white/80 mt-0.5">Allergies &amp; alerts</p>
                     </div>
                   </div>
-                ))}
-              </div>
-            </motion.div>
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+                <div className="grid grid-cols-2 gap-1.5 px-2.5 pb-3">
+                  {[
+                    { icon: "user", label: "Personal Info", sub: "" },
+                    { icon: "file", label: "Consultation", sub: "" },
+                    { icon: "heart", label: "Relationship", sub: "NOTES" },
+                    { icon: "clipboard", label: "Treatment", sub: "HISTORY" },
+                    { icon: "image", label: "Photos", sub: "BEFORE & AFTER" },
+                    { icon: "clock", label: "AM/PM Routine", sub: "" },
+                  ].map(({ icon, label, sub }) => (
+                    <div key={label} className="bg-white rounded-xl p-2 flex flex-col gap-1 shadow-sm">
+                      <TileIcon name={icon} />
+                      <div>
+                        <p className="text-[8px] font-semibold text-[#4A4A4A] leading-tight">{label}</p>
+                        {sub && <p className="text-[6px] text-[#C2A3A3] tracking-wider uppercase mt-0.5">{sub}</p>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
