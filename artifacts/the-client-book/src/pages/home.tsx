@@ -81,6 +81,11 @@ export default function Home() {
       <section id="features" className="py-24 bg-[#F7F6F4] relative">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-2xl md:text-3xl leading-snug mb-4">
+              <span className="font-bold text-[#4A4A4A]">Your clients.</span>{" "}
+              <span className="font-normal italic text-[#C2A3A3]">Beautifully</span>{" "}
+              <span className="font-bold text-[#4A4A4A]">organised.</span>
+            </p>
             <p className="text-muted-foreground text-lg">The all-in-one CRM built for skin specialists. Manage clients, appointments, forms and tasks — all in one elegant app.</p>
           </div>
 
