@@ -78,25 +78,34 @@ export default function Home() {
               </motion.div>
             </motion.div>
 
-            {/* Right — phone mockups */}
+            {/* Right — phone mockups fanned */}
             <motion.div
               initial={{ opacity: 0, x: 32 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:flex justify-center items-end gap-5 relative"
+              className="hidden lg:flex justify-center items-center relative"
+              style={{ height: 520 }}
             >
               <div className="absolute inset-0 bg-[#F7F6F4] rounded-full blur-3xl opacity-60 -z-10"></div>
 
-              {/* Splash phone */}
+              {/* Splash phone — fanned left (behind) */}
               <div
-                className="relative flex-shrink-0 shadow-2xl"
-                style={{ borderRadius: "2.8rem", overflow: "hidden", width: 210, height: 436, background: "#111", marginBottom: 24 }}
+                className="absolute"
+                style={{
+                  width: 220, height: 456,
+                  borderRadius: "2.8rem", overflow: "hidden",
+                  background: "#111",
+                  transform: "rotate(-9deg) translateX(-55px)",
+                  transformOrigin: "bottom center",
+                  zIndex: 0,
+                  boxShadow: "0 25px 60px -10px rgba(0,0,0,0.35)"
+                }}
               >
                 <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-center" style={{ height: 28, background: "#111" }}>
                   <div className="w-16 h-1 rounded-full bg-[#2a2a2a]" />
                 </div>
                 <div className="absolute inset-0 overflow-hidden" style={{ top: 28 }}>
-                  <img src={splashImg} alt="Build client relationships" style={{ position: "absolute", width: 244, top: -42, left: -17 }} />
+                  <img src={splashImg} alt="Build client relationships" style={{ position: "absolute", width: 254, top: -44, left: -17 }} />
                 </div>
                 <div className="absolute left-0 right-0 z-10 flex items-center justify-between px-5" style={{ top: 28, height: 22 }}>
                   <span className="text-[9px] font-semibold text-white">9:41</span>
@@ -109,10 +118,16 @@ export default function Home() {
                 <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-20 h-1 rounded-full bg-white/30 z-20" />
               </div>
 
-              {/* Profile phone */}
+              {/* Profile phone — fanned right (front) */}
               <div
-                className="relative flex-shrink-0 rounded-[2.5rem] shadow-2xl border-[5px] border-black bg-[#F7F6F4] overflow-hidden"
-                style={{ width: "210px" }}
+                className="absolute rounded-[2.5rem] border-[5px] border-black bg-[#F7F6F4] overflow-hidden"
+                style={{
+                  width: 220,
+                  transform: "rotate(9deg) translateX(55px)",
+                  transformOrigin: "bottom center",
+                  zIndex: 10,
+                  boxShadow: "0 25px 60px -10px rgba(0,0,0,0.30)"
+                }}
               >
                 <div className="flex items-center justify-between px-4 pt-3 pb-1 bg-[#F7F6F4]">
                   <span className="text-[9px] font-semibold text-[#4A4A4A]">9:41</span>
