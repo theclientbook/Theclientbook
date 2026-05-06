@@ -4,11 +4,18 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { WaitlistModal } from "@/components/WaitlistModal";
+import type { WaitlistRequest } from "@workspace/api-client-react";
 
 export default function Pricing() {
   const [isYearly, setIsYearly] = useState(true);
+  const [waitlist, setWaitlist] = useState<{ open: boolean; source: WaitlistRequest["source"] }>({ open: false, source: "pricing_monthly" });
+
+  const openWaitlist = (source: WaitlistRequest["source"]) => setWaitlist({ open: true, source });
+  const closeWaitlist = () => setWaitlist((w) => ({ ...w, open: false }));
 
   return (
+    <>
     <main className="w-full flex flex-col min-h-screen pt-28 pb-20 bg-white">
       <div className="max-w-7xl mx-auto px-6 w-full">
         
@@ -52,8 +59,8 @@ export default function Pricing() {
             </div>
             <p className="text-sm text-muted-foreground mb-8">Perfect for getting started and experiencing the calm workflow.</p>
             
-            <Button asChild className="w-full bg-white text-foreground hover:bg-gray-50 border border-border h-12 rounded-full mb-8">
-              <Link href="#">Start Free Trial</Link>
+            <Button onClick={() => openWaitlist("pricing_monthly")} className="w-full bg-white text-foreground hover:bg-gray-50 border border-border h-12 rounded-full mb-8">
+              Start Free Trial
             </Button>
 
             <div className="space-y-4">
@@ -95,8 +102,8 @@ export default function Pricing() {
             </div>
             <p className="text-sm text-muted-foreground mb-8">For committed professionals ready to streamline their practice.</p>
             
-            <Button asChild className="w-full bg-[#C2A3A3] text-white hover:bg-[#b09191] h-12 rounded-full mb-8 shadow-md shadow-[#C2A3A3]/20">
-              <Link href="#">Start Free Trial</Link>
+            <Button onClick={() => openWaitlist("pricing_yearly")} className="w-full bg-[#C2A3A3] text-white hover:bg-[#b09191] h-12 rounded-full mb-8 shadow-md shadow-[#C2A3A3]/20">
+              Start Free Trial
             </Button>
 
             <div className="space-y-4">
@@ -138,5 +145,8 @@ export default function Pricing() {
 
       </div>
     </main>
+
+    <WaitlistModal open={waitlist.open} source={waitlist.source} onClose={closeWaitlist} />
+    </>
   );
 }

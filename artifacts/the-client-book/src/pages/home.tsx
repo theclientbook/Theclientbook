@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { motion, type Variants } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { FileText, Users, Image as ImageIcon, Bell, CheckCircle2 } from "lucide-react";
 import splashImg from "@assets/IMG_8623_1776534113003.jpeg";
 import appIconImg from "@assets/03592303-985F-4457-BED8-EF0D710F657A_1776517034307.png";
+import { WaitlistModal } from "@/components/WaitlistModal";
+import type { WaitlistRequest } from "@workspace/api-client-react";
 
 function TileIcon({ name }: { name: string }) {
   const cls = "w-5 h-5 text-[#C2A3A3]";
@@ -18,6 +21,11 @@ function TileIcon({ name }: { name: string }) {
 }
 
 export default function Home() {
+  const [waitlist, setWaitlist] = useState<{ open: boolean; source: WaitlistRequest["source"] }>({ open: false, source: "appstore" });
+
+  const openWaitlist = (source: WaitlistRequest["source"]) => setWaitlist({ open: true, source });
+  const closeWaitlist = () => setWaitlist((w) => ({ ...w, open: false }));
+
   const container: Variants = {
     hidden: { opacity: 0 },
     show: {
@@ -34,6 +42,7 @@ export default function Home() {
   };
 
   return (
+    <>
     <main className="w-full flex flex-col min-h-screen pt-20">
       
       {/* Hero Section */}
@@ -462,8 +471,8 @@ export default function Home() {
 
               <div className="flex flex-col sm:flex-row items-center md:items-start gap-3">
                 {/* App Store badge */}
-                <a
-                  href="#"
+                <button
+                  onClick={() => openWaitlist("appstore")}
                   className="flex items-center gap-3 bg-[#4A4A4A] text-white rounded-xl px-5 py-3 hover:bg-[#333] transition-colors"
                   aria-label="Download on the App Store"
                 >
@@ -474,11 +483,11 @@ export default function Home() {
                     <p className="text-[9px] opacity-80 uppercase tracking-wide">Download on the</p>
                     <p className="text-[15px] font-semibold tracking-tight">App Store</p>
                   </div>
-                </a>
+                </button>
 
                 {/* Google Play badge */}
-                <a
-                  href="#"
+                <button
+                  onClick={() => openWaitlist("playstore")}
                   className="flex items-center gap-3 bg-[#4A4A4A] text-white rounded-xl px-5 py-3 hover:bg-[#333] transition-colors"
                   aria-label="Get it on Google Play"
                 >
@@ -489,7 +498,7 @@ export default function Home() {
                     <p className="text-[9px] opacity-80 uppercase tracking-wide">Get it on</p>
                     <p className="text-[15px] font-semibold tracking-tight">Google Play</p>
                   </div>
-                </a>
+                </button>
               </div>
             </div>
           </motion.div>
@@ -515,5 +524,8 @@ export default function Home() {
       </section>
 
     </main>
+
+    <WaitlistModal open={waitlist.open} source={waitlist.source} onClose={closeWaitlist} />
+    </>
   );
 }

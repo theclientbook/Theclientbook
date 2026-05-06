@@ -5,6 +5,27 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export type WaitlistRequestSource =
+  (typeof WaitlistRequestSource)[keyof typeof WaitlistRequestSource];
+
+export const WaitlistRequestSource = {
+  pricing_monthly: "pricing_monthly",
+  pricing_yearly: "pricing_yearly",
+  appstore: "appstore",
+  playstore: "playstore",
+} as const;
+
+export interface WaitlistRequest {
+  email: string;
+  source: WaitlistRequestSource;
+}
+
+export interface WaitlistResponse {
+  success: boolean;
+  message: string;
+  alreadyJoined?: boolean;
+}
+
 export interface HealthStatus {
   status: string;
 }
