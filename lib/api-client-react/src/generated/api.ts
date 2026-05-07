@@ -36,7 +36,7 @@ type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
  * @summary Join waitlist
  */
 export const getJoinWaitlistUrl = () => {
-  return `/api/waitlist`;
+  return `/waitlist`;
 };
 
 export const joinWaitlist = async (
@@ -123,7 +123,7 @@ export const useJoinWaitlist = <
  * @summary Health check
  */
 export const getHealthCheckUrl = () => {
-  return `/api/healthz`;
+  return `/healthz`;
 };
 
 export const healthCheck = async (
@@ -136,7 +136,7 @@ export const healthCheck = async (
 };
 
 export const getHealthCheckQueryKey = () => {
-  return [`/api/healthz`] as const;
+  return [`/healthz`] as const;
 };
 
 export const getHealthCheckQueryOptions = <

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import { Navbar } from "@/components/layout/Navbar";
 import { clearAuthToken, getAuthToken, getRefreshToken } from "@/lib/auth";
 
@@ -168,24 +169,21 @@ export default function Profile() {
           </h2>
 
           <form onSubmit={handleSavePassword} className="flex flex-col gap-3">
-            <Input
-              type="password"
+            <PasswordInput
               placeholder="Current password"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               required
               className="h-12 rounded-xl"
             />
-            <Input
-              type="password"
+            <PasswordInput
               placeholder="New password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               required
               className="h-12 rounded-xl"
             />
-            <Input
-              type="password"
+            <PasswordInput
               placeholder="Confirm new password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}

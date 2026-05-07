@@ -1,8 +1,9 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { getAuthToken } from "@/lib/auth";
 
 const navLinks = [
   { href: "/#features", label: "Features" },
@@ -14,6 +15,17 @@ const navLinks = [
 export function Navbar() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(() => !!getAuthToken());
+
+  useEffect(() => {
+    setIsLoggedIn(!!getAuthToken());
+  }, [location]);
+
+  useEffect(() => {
+    const onStorage = () => setIsLoggedIn(!!getAuthToken());
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -42,9 +54,26 @@ export function Navbar() {
               </Link>
             ))}
           </div>
-          <Button asChild className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-6 transition-all" data-testid="nav-start-trial-btn">
-            <Link href="/pricing">Get Started</Link>
-          </Button>
+          {isLoggedIn ? (
+            <Link
+              href="/profile"
+              className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
+            >
+              My account
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
+              >
+                Log in
+              </Link>
+              <Button asChild className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full px-6 transition-all" data-testid="nav-start-trial-btn">
+                <Link href="/pricing">Get Started</Link>
+              </Button>
+            </>
+          )}
         </div>
 
         {/* Mobile Toggle */}
@@ -72,9 +101,28 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Button asChild className="w-full bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full mt-4" onClick={() => setIsOpen(false)}>
-              <Link href="/pricing">Join The Client Book</Link>
-            </Button>
+            {isLoggedIn ? (
+              <Link
+                href="/profile"
+                onClick={() => setIsOpen(false)}
+                className="text-base font-medium text-foreground/80 hover:text-foreground py-2 border-b border-border/40"
+              >
+                My account
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  onClick={() => setIsOpen(false)}
+                  className="text-base font-medium text-foreground/80 hover:text-foreground py-2 border-b border-border/40"
+                >
+                  Log in
+                </Link>
+                <Button asChild className="w-full bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-full mt-4" onClick={() => setIsOpen(false)}>
+                  <Link href="/pricing">Join The Client Book</Link>
+                </Button>
+              </>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
