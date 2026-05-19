@@ -55,6 +55,7 @@ export default function SignUp() {
     } finally {
       setIsPending(false);
     }
+    if (firstName) sessionStorage.setItem("signup_first_name", firstName);
     navigate(`/signup/check-email?email=${encodeURIComponent(email)}`);
   };
 

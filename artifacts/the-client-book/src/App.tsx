@@ -15,7 +15,6 @@ import About from "@/pages/about";
 import FAQ from "@/pages/faq";
 
 import Login from "@/pages/login";
-import Profile from "@/pages/profile";
 
 import SignUp from "@/pages/signup/index";
 import SignUpCheckEmail from "@/pages/signup/check-email";
@@ -23,7 +22,6 @@ import SignUpVerifyCode from "@/pages/signup/verify-code";
 import SignUpSuccess from "@/pages/signup/success";
 
 import ForgotPassword from "@/pages/forgot-password/index";
-import ForgotPasswordCheckEmail from "@/pages/forgot-password/check-email";
 import ForgotPasswordNewPassword from "@/pages/forgot-password/new-password";
 import ForgotPasswordSuccess from "@/pages/forgot-password/success";
 
@@ -31,18 +29,20 @@ import SubscriptionMonthly from "@/pages/subscription/monthly";
 import SubscriptionYearly from "@/pages/subscription/yearly";
 import PaymentSuccess from "@/pages/payment/success";
 
+import FormFill from "@/pages/forms/fill";
+import FormFillSuccess from "@/pages/forms/success";
+
 function Router() {
   return (
     <Switch>
       {/* Auth & account pages — no shared Navbar/Footer (each manages its own layout) */}
       <Route path="/login" component={Login} />
-      <Route path="/profile" component={Profile} />
+
       <Route path="/signup" component={SignUp} />
       <Route path="/signup/check-email" component={SignUpCheckEmail} />
       <Route path="/signup/verify-code" component={SignUpVerifyCode} />
       <Route path="/signup/success" component={SignUpSuccess} />
       <Route path="/forgot-password" component={ForgotPassword} />
-      <Route path="/forgot-password/check-email" component={ForgotPasswordCheckEmail} />
       <Route path="/forgot-password/new-password" component={ForgotPasswordNewPassword} />
       <Route path="/forgot-password/success" component={ForgotPasswordSuccess} />
       {/* /reset-password is where the backend email link lands (?token=...&id=...) */}
@@ -50,6 +50,10 @@ function Router() {
       <Route path="/subscription/monthly" component={SubscriptionMonthly} />
       <Route path="/subscription/yearly" component={SubscriptionYearly} />
       <Route path="/payment/success" component={PaymentSuccess} />
+
+      {/* Client-facing form fill (entered via emailed link, no app required) */}
+      <Route path="/forms/fill" component={FormFill} />
+      <Route path="/forms/fill/success" component={FormFillSuccess} />
 
       {/* Public marketing pages — shared Navbar + Footer */}
       <Route>

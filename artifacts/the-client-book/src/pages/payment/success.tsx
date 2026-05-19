@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Check } from "lucide-react";
+import { usePricing, formatPrice } from "@/lib/pricing";
 
 function TcbLogo() {
   return (
@@ -26,7 +27,10 @@ export default function PaymentSuccess() {
   const plan = params.get("plan") ?? "MONTHLY";
   const isYearly = plan === "YEARLY";
   const planLabel = isYearly ? "Yearly · Best value" : "Monthly";
-  const amount = isYearly ? "$276 / year" : "$29 / month";
+  const { pricing } = usePricing();
+  const amount = isYearly
+    ? `${formatPrice(pricing.yearlyPrice, pricing.currency)} / year`
+    : `${formatPrice(pricing.monthlyPrice, pricing.currency)} / month`;
   const nextRenewal = getNextRenewal(plan);
 
   return (

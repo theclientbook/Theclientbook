@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 50" width="348" height="50" role="img" aria-label="the client book">
+  <style>
+    .b { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 32px; letter-spacing: -0.02em; }
+    .d { fill: #4A4A4A; font-weight: 500; }
+    .a { fill: #C2A3A3; font-weight: 600; }
+  </style>
+  <text x="0" y="36" class="b">
+    <tspan class="d">the </tspan><tspan class="a">client</tspan><tspan class="d"> book</tspan>
+  </text>
+</svg>

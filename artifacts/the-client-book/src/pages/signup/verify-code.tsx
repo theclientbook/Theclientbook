@@ -114,7 +114,7 @@ export default function SignUpVerifyCode() {
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-6">
             {/* OTP boxes */}
-            <div className="flex gap-2.5 justify-between">
+            <div className="flex gap-2.5">
               {code.map((digit, i) => (
                 <Input
                   key={i}
@@ -126,7 +126,7 @@ export default function SignUpVerifyCode() {
                   onChange={(e) => handleChange(i, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(i, e)}
                   onPaste={i === 0 ? handlePaste : undefined}
-                  className="w-full aspect-square text-center text-xl font-semibold rounded-xl border-[#e8e4e4] focus:border-[#C2A3A3] text-[#4A4A4A]"
+                  className="flex-1 min-w-0 h-[72px] text-center text-2xl font-semibold rounded-xl border-[#e8e4e4] focus:border-[#C2A3A3] text-[#4A4A4A]"
                 />
               ))}
             </div>

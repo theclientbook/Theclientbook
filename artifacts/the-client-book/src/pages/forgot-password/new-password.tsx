@@ -67,7 +67,7 @@ export default function ForgotPasswordNewPassword() {
       <main className="flex items-center justify-center px-4 min-h-[calc(100vh-4rem)]">
         <div className="bg-white rounded-3xl shadow-md p-8 sm:p-10 w-full max-w-[480px]">
           <Link
-            href="/forgot-password/check-email"
+            href="/forgot-password"
             className="inline-flex items-center gap-1.5 text-sm text-[#9a9a9a] hover:text-[#4A4A4A] mb-6 transition-colors"
           >
             <ArrowLeft size={15} />

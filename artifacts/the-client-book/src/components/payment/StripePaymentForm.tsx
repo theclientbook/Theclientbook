@@ -62,7 +62,7 @@ export function StripePaymentForm({ plan, amount, onSuccess, onCancel }: StripeP
         <PaymentElement
           options={{
             layout: "tabs",
-            fields: { billingDetails: { address: "never" } },
+            fields: { billingDetails: { address: { country: "auto", postalCode: "auto" } } },
           }}
         />
       </div>
