@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
-import { setAuthToken, setRefreshToken } from "@/lib/auth";
+import { clearAuthToken, markAuthenticated } from "@/lib/auth";
 
 export default function Login() {
   const [, navigate] = useLocation();
@@ -12,13 +13,38 @@ export default function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const isPayment = params.get("isPayment") === "true";
+    const plan = params.get("plan");
+    if (isPayment && (plan === "monthly" || plan === "yearly")) {
+      sessionStorage.setItem("post_login_redirect", `/subscription/${plan}`);
+      return;
+    }
+    const existing = sessionStorage.getItem("post_login_redirect");
+    if (existing) return;
+    if (!document.referrer) return;
+    try {
+      const ref = new URL(document.referrer);
+      if (ref.origin !== window.location.origin) return;
+      const skip = ["/login", "/signup", "/forgot-password"];
+      const refPath = ref.pathname + ref.search;
+      if (skip.some((p) => ref.pathname.startsWith(p))) return;
+      sessionStorage.setItem("post_login_redirect", refPath);
+    } catch {
+      // ignore malformed referrer
+    }
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError("");
+    clearAuthToken();
     try {
       const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
@@ -27,10 +53,10 @@ export default function Login() {
         setError(json.message ?? "Invalid email or password.");
         return;
       }
-      const { accessToken, refreshToken } = json.data;
-      setAuthToken(accessToken);
-      setRefreshToken(refreshToken);
-      navigate("/profile");
+      markAuthenticated();
+      const redirect = sessionStorage.getItem("post_login_redirect");
+      sessionStorage.removeItem("post_login_redirect");
+      navigate(redirect && redirect.startsWith("/") ? redirect : "/");
     } catch {
       setError("Network error. Please check your connection.");
     } finally {
@@ -42,8 +68,17 @@ export default function Login() {
     <main className="min-h-screen bg-[#F7F6F4] flex items-center justify-center">
       <div className="bg-white rounded-3xl shadow-2xl p-10 max-w-md w-full mx-4">
 
+        {/* Back to home */}
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-sm text-[#9a9a9a] hover:text-[#4A4A4A] mb-6 transition-colors"
+        >
+          <ArrowLeft size={15} />
+          Back to home
+        </Link>
+
         {/* Brand mark */}
-        <div className="text-center mb-6">
+        <div className="mb-6">
           <span className="font-brand text-sm font-medium text-[#C2A3A3] select-none">
             The Client Book
           </span>

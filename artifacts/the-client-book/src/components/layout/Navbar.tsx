@@ -1,9 +1,16 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, UserCircle, LogOut } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { getAuthToken } from "@/lib/auth";
+import { isAuthenticated, clearAuthToken } from "@/lib/auth";
+import { apiFetch } from "@/lib/apiFetch";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const navLinks = [
   { href: "/#features", label: "Features" },
@@ -15,19 +22,39 @@ const navLinks = [
 export function Navbar() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(() => !!getAuthToken());
+  const [isLoggedIn, setIsLoggedIn] = useState(() => isAuthenticated());
 
   useEffect(() => {
-    setIsLoggedIn(!!getAuthToken());
+    setIsLoggedIn(isAuthenticated());
   }, [location]);
 
   useEffect(() => {
-    const onStorage = () => setIsLoggedIn(!!getAuthToken());
+    const onStorage = () => setIsLoggedIn(isAuthenticated());
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const toggleMenu = () => setIsOpen(!isOpen);
+
+  const handleLogout = async () => {
+    await apiFetch(`/auth/logout`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+      skipAuth: true,
+    }).catch(() => {});
+    clearAuthToken();
+    setIsLoggedIn(false);
+    window.location.href = "/";
+  };
+
+  const saveRedirectBeforeLogin = () => {
+    const path = window.location.pathname + window.location.search;
+    const skip = ["/login", "/signup", "/forgot-password"];
+    if (path && !skip.some((p) => path.startsWith(p))) {
+      sessionStorage.setItem("post_login_redirect", path);
+    }
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/40">
@@ -55,16 +82,24 @@ export function Navbar() {
             ))}
           </div>
           {isLoggedIn ? (
-            <Link
-              href="/profile"
-              className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
-            >
-              My account
-            </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="text-foreground/60 hover:text-foreground transition-colors outline-none">
+                  <UserCircle size={32} strokeWidth={1.5} />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-40">
+                <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-rose-500 focus:text-rose-500">
+                  <LogOut size={15} className="mr-2" />
+                  Log out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
             <>
               <Link
                 href="/login"
+                onClick={saveRedirectBeforeLogin}
                 className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
               >
                 Log in
@@ -102,18 +137,18 @@ export function Navbar() {
               </Link>
             ))}
             {isLoggedIn ? (
-              <Link
-                href="/profile"
-                onClick={() => setIsOpen(false)}
-                className="text-base font-medium text-foreground/80 hover:text-foreground py-2 border-b border-border/40"
-              >
+              <div className="flex items-center gap-2 text-base font-medium text-foreground/80 py-2 border-b border-border/40">
+                <UserCircle size={28} strokeWidth={1.5} />
                 My account
-              </Link>
+              </div>
             ) : (
               <>
                 <Link
                   href="/login"
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => {
+                    saveRedirectBeforeLogin();
+                    setIsOpen(false);
+                  }}
                   className="text-base font-medium text-foreground/80 hover:text-foreground py-2 border-b border-border/40"
                 >
                   Log in

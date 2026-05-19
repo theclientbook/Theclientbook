@@ -4,7 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { Navbar } from "@/components/layout/Navbar";
-import { clearAuthToken, getAuthToken, getRefreshToken } from "@/lib/auth";
+import { clearAuthToken, isAuthenticated } from "@/lib/auth";
+import { apiFetch, redirectToLoginOnExpired } from "@/lib/apiFetch";
+import { usePricing, formatPrice } from "@/lib/pricing";
 
 interface PractitionerProfile {
   id: string;
@@ -36,15 +38,12 @@ export default function Profile() {
   const [passwordSuccess, setPasswordSuccess] = useState(false);
 
   useEffect(() => {
-    const token = getAuthToken();
-    if (!token) { navigate("/login"); return; }
+    if (!isAuthenticated()) { navigate("/login"); return; }
 
-    const headers = { Authorization: `Bearer ${token}` };
-    const api = import.meta.env.VITE_API_URL;
-
+    const opts = { onSessionExpired: redirectToLoginOnExpired };
     Promise.all([
-      fetch(`${api}/practitioners/me`, { headers }).then((r) => r.json()),
-      fetch(`${api}/subscriptions/me`, { headers }).then((r) => r.json()).catch(() => null),
+      apiFetch(`/practitioners/me`, opts).then((r) => r.json()),
+      apiFetch(`/subscriptions/me`, opts).then((r) => r.json()).catch(() => null),
     ]).then(([profileRes, subRes]) => {
       if (profileRes?.data) setUser(profileRes.data);
       if (subRes?.data) setSubscription(subRes.data);
@@ -58,13 +57,11 @@ export default function Profile() {
     if (newPassword !== confirmPassword) { setPasswordError("Passwords do not match."); return; }
     setIsSaving(true);
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/practitioners/me/password`, {
+      const res = await apiFetch(`/practitioners/me/password`, {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${getAuthToken()}`,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ currentPassword, newPassword }),
+        onSessionExpired: redirectToLoginOnExpired,
       });
       const json = await res.json();
       if (!res.ok) { setPasswordError(json.message ?? "Failed to change password."); return; }
@@ -80,23 +77,23 @@ export default function Profile() {
   };
 
   const handleLogout = async () => {
-    const refreshToken = getRefreshToken();
-    if (refreshToken) {
-      await fetch(`${import.meta.env.VITE_API_URL}/auth/logout`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${getAuthToken()}`,
-        },
-        body: JSON.stringify({ refreshToken }),
-      }).catch(() => {});
-    }
+    await apiFetch(`/auth/logout`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+      skipAuth: true,
+    }).catch(() => {});
     clearAuthToken();
     navigate("/login");
   };
 
   const planLabel = subscription?.plan === "YEARLY" ? "Yearly Plan" : subscription?.plan === "MONTHLY" ? "Monthly Plan" : null;
-  const planPrice = subscription?.plan === "YEARLY" ? "$276/year" : subscription?.plan === "MONTHLY" ? "$29/month" : null;
+  const { pricing } = usePricing();
+  const planPrice = subscription?.plan === "YEARLY"
+    ? `${formatPrice(pricing.yearlyPrice, pricing.currency)}/year`
+    : subscription?.plan === "MONTHLY"
+      ? `${formatPrice(pricing.monthlyPrice, pricing.currency)}/month`
+      : null;
   const statusLabel = subscription?.status === "ACTIVE" ? "Active" : subscription?.status === "TRIAL" ? "Trial" : subscription?.status ?? null;
 
   return (
@@ -120,12 +117,6 @@ export default function Profile() {
             </p>
           </div>
 
-          <Button
-            variant="outline"
-            className="rounded-full text-sm text-[#C2A3A3] border-[#C2A3A3] hover:bg-[#C2A3A3]/5 shrink-0"
-          >
-            Edit profile
-          </Button>
         </div>
 
         {/* My Subscription */}
@@ -153,12 +144,6 @@ export default function Profile() {
               )}
             </div>
 
-            <Button
-              variant="outline"
-              className="rounded-full border-[#C2A3A3] text-[#C2A3A3] hover:bg-[#C2A3A3]/5 text-sm"
-            >
-              Manage Subscription
-            </Button>
           </div>
         </section>
 
