@@ -257,14 +257,14 @@ export default function Home() {
       </section>
 
       {/* App Mockup Showcase */}
-      <section id="see-it" className="py-20 bg-white overflow-hidden">
+      <section id="see-it" className="pt-32 pb-20 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-center max-w-2xl mx-auto mb-14"
+            className="text-center max-w-2xl mx-auto mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-brand font-medium mb-4 text-foreground">
               Inside The Client Book.
@@ -273,14 +273,18 @@ export default function Home() {
               See how your entire client workflow comes together.
             </p>
           </motion.div>
-
-          <div className="flex justify-center items-stretch gap-4 relative overflow-x-auto pb-2">
+        </div>
+        <div className="md:max-w-[1380px] md:mx-auto md:px-6">
+          <div
+            className="flex items-start gap-6 md:gap-3 relative overflow-x-auto md:overflow-visible justify-start md:justify-center snap-x snap-mandatory md:snap-none scroll-px-6 px-6 md:px-0 pb-4 md:pb-2 no-scrollbar"
+            style={{ WebkitOverflowScrolling: "touch" }}
+          >
             <div className="absolute inset-0 bg-[#F7F6F4] rounded-full blur-3xl opacity-40 -z-10"></div>
             {[
-              "/images/showcase-1.jpg",
-              "/images/showcase-2.jpg",
-              "/images/showcase-3.jpg",
-              "/images/showcase-4.jpg",
+              "/images/showcase-1.png",
+              "/images/showcase-2.png",
+              "/images/showcase-3.png",
+              "/images/showcase-4.png",
             ].map((src, i) => (
               <motion.img
                 key={src}
@@ -291,13 +295,19 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
-                className="relative flex-shrink-0 object-contain bg-transparent"
+                className="relative flex-shrink-0 object-contain bg-transparent snap-center"
                 style={{
-                  width: "200px",
+                  width: "260px",
                   height: "auto",
-                  filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.18)) drop-shadow(0 6px 14px rgba(0,0,0,0.10))",
+                  maxHeight: "640px",
+                  filter: "drop-shadow(0 24px 48px rgba(0,0,0,0.16)) drop-shadow(0 8px 16px rgba(0,0,0,0.08))",
                 }}
               />
+            ))}
+          </div>
+          <div className="flex md:hidden justify-center gap-2 mt-4" aria-hidden="true">
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className="w-1.5 h-1.5 rounded-full bg-foreground/25"></span>
             ))}
           </div>
         </div>
