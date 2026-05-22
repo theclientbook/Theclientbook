@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { markAuthenticated } from "@/lib/auth";
 
 export default function SignUpVerifyCode() {
   const [, navigate] = useLocation();
@@ -59,6 +60,7 @@ export default function SignUpVerifyCode() {
     try {
       const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/verify-otp`, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, code: fullCode }),
       });
@@ -67,6 +69,9 @@ export default function SignUpVerifyCode() {
         setError(json.message ?? "Invalid code. Please try again.");
         return;
       }
+      // Backend sets httpOnly auth cookies on successful verify — Odoo #1213.
+      // Flip the JS session marker so the rest of the app knows we're logged in.
+      markAuthenticated();
     } catch {
       setError("Network error. Please check your connection.");
       return;
