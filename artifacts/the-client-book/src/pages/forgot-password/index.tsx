@@ -30,17 +30,8 @@ export default function ForgotPassword() {
 
   return (
     <div className="min-h-screen bg-[#F7F6F4]">
-      <header className="bg-[#F7F6F4] border-b border-[#e8e4e4] px-6 h-16 flex items-center">
-        <Link href="/" className="flex items-center select-none">
-          <span className="text-lg tracking-tight">
-            <span className="text-[#4A4A4A] font-normal">the </span>
-            <span className="text-[#C2A3A3] font-semibold">client</span>
-            <span className="text-[#4A4A4A] font-normal"> book</span>
-          </span>
-        </Link>
-      </header>
-
-      <main className="flex items-center justify-center px-4 min-h-[calc(100vh-4rem)]">
+      {/* Shared <Navbar/> rendered by App.tsx router (Odoo #1438) */}
+<main className="flex items-center justify-center px-4 min-h-[calc(100vh-4rem)]">
         <div className="bg-white rounded-3xl shadow-md p-8 sm:p-10 w-full max-w-[480px]">
           <Link
             href="/"
