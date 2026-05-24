@@ -37,6 +37,11 @@ import FormFillSuccess from "@/pages/forms/success";
 // distracting and the user is not browsing the marketing site.
 const NO_NAVBAR_ROUTES = ['/forms/fill', '/forms/fill/success'];
 
+// Marketing routes that render hero/sections flush under the Navbar (homepage
+// has its own top spacing inside each section, so the wrapper must NOT add
+// pt-20 or the hero gets pushed down).
+const MARKETING_ROUTES = ['/', '/pricing', '/about', '/faq'];
+
 function Router() {
   const [location] = useLocation();
   const hideNavbar = NO_NAVBAR_ROUTES.some((p) => location === p || location.startsWith(p + '/'));
@@ -51,12 +56,15 @@ function Router() {
   }
 
   // Every other route shares the homepage Navbar so the topbar is identical
-  // across marketing AND auth/account pages (Odoo #1438). Auth pages skip
-  // the Footer to keep the original focused single-card layout.
+  // across marketing AND auth/account pages (Odoo #1438). Auth/account pages
+  // need pt-20 because their single-card layout would otherwise sit under the
+  // fixed Navbar; marketing pages keep their own spacing.
+  const isMarketing = MARKETING_ROUTES.includes(location);
+
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <div className="flex-1 flex flex-col pt-20">
+      <div className={`flex-1 flex flex-col ${isMarketing ? '' : 'pt-20'}`}>
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/pricing" component={Pricing} />
@@ -83,7 +91,7 @@ function Router() {
           <Route component={NotFound} />
         </Switch>
       </div>
-      {(location === '/' || location === '/pricing' || location === '/about' || location === '/faq') && <Footer />}
+      {isMarketing && <Footer />}
     </div>
   );
 }
