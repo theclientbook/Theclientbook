@@ -67,7 +67,7 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-[#F7F6F4]">
       {/* Shared <Navbar/> is rendered by App.tsx router (Odoo #1438) */}
-<main className="flex items-start justify-center px-4 py-10 min-h-[calc(100vh-4rem)]">
+      <main className="flex items-start justify-center px-4 py-10 min-h-[calc(100vh-4rem)]">
         <div className="bg-white rounded-3xl shadow-2xl p-10 max-w-md w-full">
 
         {/* Back to home */}

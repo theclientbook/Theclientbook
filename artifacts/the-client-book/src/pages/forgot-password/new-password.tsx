@@ -55,7 +55,7 @@ export default function ForgotPasswordNewPassword() {
   return (
     <div className="min-h-screen bg-[#F7F6F4]">
       {/* Shared <Navbar/> rendered by App.tsx router (Odoo #1438) */}
-<main className="flex items-center justify-center px-4 min-h-[calc(100vh-4rem)]">
+      <main className="flex items-center justify-center px-4 min-h-[calc(100vh-4rem)]">
         <div className="bg-white rounded-3xl shadow-md p-8 sm:p-10 w-full max-w-[480px]">
           <Link
             href="/forgot-password"
