@@ -158,3 +158,8 @@
     @apply font-brand tracking-tight;
   }
 }
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar { display: none; }
+  scrollbar-width: none;
+}
