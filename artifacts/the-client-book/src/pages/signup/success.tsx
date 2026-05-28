@@ -17,13 +17,15 @@ const STEPS = [
   },
 ];
 
-// Firebase App Distribution tester share links (staging beta). Each build
-// re-generates the release id segment — keep these in sync with the latest
-// `~/.claude/shared-context/results/olivia-mobile/<date>-staging-...md`.
-const APP_STORE_URL =
-  "https://appdistribution.firebase.google.com/testerapps/1:315507073786:ios:304ea4a67cf5972f995f43/releases/3mc0uo2pi0sqo";
-const PLAY_STORE_URL =
-  "https://appdistribution.firebase.google.com/testerapps/1:315507073786:android:aee9050848070a2a995f43/releases/5oo52f6s4h8f0";
+// iOS: TestFlight public invite link (Olivia Staging group).
+// Android: Google Drive folder "Olivia Mobile Builds" (anyone-with-link, viewer).
+// Firebase App Distribution is no longer used for either platform — see
+// `~/.claude/shared-context/memories/olivia/feedback_build_distribute_2026_05_28.md`.
+// TODO(#1382): replace these once anh enables the TestFlight public link
+// (App Store Connect → Olivia Staging → TestFlight → group → Public Link)
+// and shares the Drive folder URL.
+const APP_STORE_URL = "https://testflight.apple.com/join/TODO";
+const PLAY_STORE_URL = "https://drive.google.com/drive/folders/TODO";
 
 function AppleIcon() {
   return (
