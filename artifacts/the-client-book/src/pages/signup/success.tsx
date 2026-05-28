@@ -17,6 +17,14 @@ const STEPS = [
   },
 ];
 
+// Firebase App Distribution tester share links (staging beta). Each build
+// re-generates the release id segment — keep these in sync with the latest
+// `~/.claude/shared-context/results/olivia-mobile/<date>-staging-...md`.
+const APP_STORE_URL =
+  "https://appdistribution.firebase.google.com/testerapps/1:315507073786:ios:304ea4a67cf5972f995f43/releases/3mc0uo2pi0sqo";
+const PLAY_STORE_URL =
+  "https://appdistribution.firebase.google.com/testerapps/1:315507073786:android:aee9050848070a2a995f43/releases/5oo52f6s4h8f0";
+
 function AppleIcon() {
   return (
     <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor" aria-hidden="true">
@@ -95,7 +103,9 @@ export default function SignUpSuccess() {
           {/* Store buttons */}
           <div className="flex gap-3 mt-6">
             <a
-              href="#"
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex-1 h-[46px] bg-[#4a4a4a] hover:bg-[#3a3a3a] transition-colors rounded-[10px] flex items-center gap-2.5 px-5 text-white"
             >
               <AppleIcon />
@@ -105,7 +115,9 @@ export default function SignUpSuccess() {
               </div>
             </a>
             <a
-              href="#"
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex-1 h-[46px] bg-[#4a4a4a] hover:bg-[#3a3a3a] transition-colors rounded-[10px] flex items-center gap-2.5 px-5 text-white"
             >
               <PlayStoreIcon />
