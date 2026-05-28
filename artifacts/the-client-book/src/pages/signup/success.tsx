@@ -17,14 +17,11 @@ const STEPS = [
   },
 ];
 
-// iOS: TestFlight public invite link (Olivia Staging group).
+// iOS: TestFlight public invite link (Olivia Staging external group).
 // Android: Google Drive folder "Olivia Mobile Builds" (anyone-with-link, viewer).
 // Firebase App Distribution is no longer used for either platform — see
 // `~/.claude/shared-context/memories/olivia/feedback_build_distribute_2026_05_28.md`.
-// TODO(#1382): replace APP_STORE_URL once anh enables the TestFlight public
-// link (App Store Connect → Olivia Staging → TestFlight → group → Public
-// Link toggle) after build 20 finishes processing.
-const APP_STORE_URL = "https://testflight.apple.com/join/TODO";
+const APP_STORE_URL = "https://testflight.apple.com/join/uxaG8WN8";
 const PLAY_STORE_URL = "https://drive.google.com/drive/folders/1vI9TAUDnSSLoxbbawBgpx-c-09_KpQ61";
 
 function AppleIcon() {
