@@ -28,6 +28,20 @@ interface FillContext {
   client: { id: string; fullName: string };
 }
 
+// #1695: the 5 main required questions every emailed/public consultation form
+// must collect, regardless of the practitioner's custom schema. Labels mirror
+// the mobile app's DEFAULT_QUESTIONS exactly. Answers ride along in the existing
+// `answers` payload keyed by their human-readable label (same convention as the
+// in-person flow), so they appear in the practitioner's PDF export without any
+// schema or DB change.
+const DEFAULT_QUESTIONS: FormQuestion[] = [
+  { id: "Full Name", label: "Full Name", type: "text", required: true },
+  { id: "Address", label: "Address", type: "text", required: true },
+  { id: "Date of Birth", label: "Date of Birth", type: "text", required: true },
+  { id: "Contact Number", label: "Contact Number", type: "text", required: true },
+  { id: "Email Address", label: "Email Address", type: "text", required: true },
+];
+
 type LoadState =
   | { kind: "loading" }
   | { kind: "error"; message: string }
@@ -105,9 +119,12 @@ export default function FormFillPage() {
     if (state.kind !== "ready") return;
 
     // Required-field validation against current visible questions.
-    const visible = state.data.form.schema.questions.filter((q) =>
-      evaluateShowIf(q, answers),
-    );
+    // The 5 default questions (#1695) are always prepended and required.
+    const allQuestions = [
+      ...DEFAULT_QUESTIONS,
+      ...state.data.form.schema.questions,
+    ];
+    const visible = allQuestions.filter((q) => evaluateShowIf(q, answers));
     for (const q of visible) {
       if (!q.required) continue;
       const v = answers[q.id];
@@ -195,7 +212,10 @@ export default function FormFillPage() {
             </p>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-              {state.data.form.schema.questions.map((q) => {
+              {[
+                ...DEFAULT_QUESTIONS,
+                ...state.data.form.schema.questions,
+              ].map((q) => {
                 if (!evaluateShowIf(q, answers)) return null;
                 const value = answers[q.id];
                 return (
