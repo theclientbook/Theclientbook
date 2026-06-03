@@ -437,35 +437,80 @@ export default function Home() {
               </p>
 
               <div className="flex flex-col sm:flex-row items-center md:items-start gap-3">
-                {/* App Store badge */}
-                <button
-                  onClick={() => openWaitlist("appstore")}
-                  className="flex items-center gap-3 bg-[#4A4A4A] text-white rounded-xl px-5 py-3 hover:bg-[#333] transition-colors"
+                {/* App Store badge — official Apple spec. TODO(waitlist): swap href for openWaitlist("appstore") when relaunching waitlist gate. */}
+                <a
+                  href="https://testflight.apple.com/join/uxaG8WN8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block transition-transform hover:scale-[1.03] active:scale-[0.98]"
                   aria-label="Download on the App Store"
                 >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                  <svg
+                    role="img"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 120 40"
+                    className="h-[44px] w-auto"
+                  >
+                    <rect width="120" height="40" rx="6" fill="#000" />
+                    <rect x="0.5" y="0.5" width="119" height="39" rx="5.5" fill="none" stroke="#A6A6A6" strokeWidth="0.5" />
+                    <path fill="#fff" d="M26.18 19.65c-.02-2.04 1.67-3.02 1.74-3.07-.95-1.39-2.43-1.58-2.95-1.6-1.25-.13-2.45.74-3.09.74-.65 0-1.63-.72-2.69-.7-1.38.02-2.66.81-3.37 2.05-1.46 2.53-.37 6.27 1.02 8.32.7 1 1.52 2.13 2.6 2.09 1.05-.04 1.45-.67 2.71-.67 1.27 0 1.62.67 2.71.65 1.12-.02 1.83-1.01 2.51-2.02.8-1.15 1.13-2.27 1.14-2.33-.02-.01-2.17-.83-2.19-3.46zM24.16 13.66c.57-.71.95-1.69.85-2.66-.82.03-1.83.55-2.41 1.25-.52.62-.98 1.62-.86 2.58.92.07 1.85-.46 2.42-1.17z" />
+                    <text x="34" y="17" fill="#fff" fontFamily="-apple-system, Helvetica, Arial, sans-serif" fontSize="7" fontWeight="400">Download on the</text>
+                    <text x="34" y="30" fill="#fff" fontFamily="-apple-system, Helvetica, Arial, sans-serif" fontSize="14" fontWeight="600">App Store</text>
                   </svg>
-                  <div className="text-left leading-tight">
-                    <p className="text-[9px] opacity-80 uppercase tracking-wide">Download on the</p>
-                    <p className="text-[15px] font-semibold tracking-tight">App Store</p>
-                  </div>
-                </button>
+                </a>
 
-                {/* Google Play badge */}
-                <button
-                  onClick={() => openWaitlist("playstore")}
-                  className="flex items-center gap-3 bg-[#4A4A4A] text-white rounded-xl px-5 py-3 hover:bg-[#333] transition-colors"
+                {/* Google Play badge — official Google spec. TODO(waitlist): swap href for openWaitlist("playstore") when relaunching waitlist gate. */}
+                <a
+                  href="https://drive.google.com/drive/folders/1vI9TAUDnSSLoxbbawBgpx-c-09_KpQ61"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block transition-transform hover:scale-[1.03] active:scale-[0.98]"
                   aria-label="Get it on Google Play"
                 >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
-                    <path d="M3.18 23.76c.3.17.65.19.97.07l11.65-6.73-2.55-2.55-10.07 9.21zM.5 1.5C.19 1.83 0 2.33 0 3v18c0 .67.19 1.17.51 1.5l.08.07 10.08-10.08v-.24L.58 1.43.5 1.5zM20.25 10.35l-2.87-1.66-2.84 2.84 2.84 2.84 2.89-1.67c.82-.48.82-1.87-.02-2.35zM4.15.17L15.8 6.9l-2.55 2.55L3.18.24C3.5.12 3.85.14 4.15.17z"/>
+                  <svg
+                    role="img"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 135 40"
+                    className="h-[44px] w-auto"
+                  >
+                    <defs>
+                      <linearGradient id="gp-blue" x1="3.05" y1=".11" x2="10.92" y2="7.98" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stopColor="#00A0FF" />
+                        <stop offset=".26" stopColor="#00BEFF" />
+                        <stop offset=".51" stopColor="#00D2FF" />
+                        <stop offset=".76" stopColor="#00DFFF" />
+                        <stop offset="1" stopColor="#00E3FF" />
+                      </linearGradient>
+                      <linearGradient id="gp-orange" x1="16.95" y1="10.97" x2=".54" y2="-5.45" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stopColor="#FFE000" />
+                        <stop offset=".41" stopColor="#FFBD00" />
+                        <stop offset=".78" stopColor="#FFA500" />
+                        <stop offset="1" stopColor="#FF9C00" />
+                      </linearGradient>
+                      <linearGradient id="gp-red" x1="15.16" y1="12.6" x2="-3.71" y2="31.46" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stopColor="#FF3A44" />
+                        <stop offset="1" stopColor="#C31162" />
+                      </linearGradient>
+                      <linearGradient id="gp-green" x1="1.5" y1="-5.27" x2="9.93" y2="3.16" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stopColor="#32A071" />
+                        <stop offset=".07" stopColor="#2DA771" />
+                        <stop offset=".48" stopColor="#15CF74" />
+                        <stop offset=".8" stopColor="#06E775" />
+                        <stop offset="1" stopColor="#00F076" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="135" height="40" rx="6" fill="#000" />
+                    <rect x="0.5" y="0.5" width="134" height="39" rx="5.5" fill="none" stroke="#A6A6A6" strokeWidth="0.5" />
+                    <g transform="translate(11 9)">
+                      <path d="M.4.4A1.62 1.62 0 0 0 0 1.56v18.88c0 .47.14.86.4 1.16l.06.06L11.05 11v-.24L.46.34.4.4z" fill="url(#gp-blue)" />
+                      <path d="m14.58 14.57-3.53-3.53v-.24l3.53-3.53.08.04 4.18 2.37c1.19.68 1.19 1.79 0 2.47l-4.18 2.37-.08.05z" fill="url(#gp-orange)" />
+                      <path d="m14.66 14.52-3.61-3.6L.4 21.6c.39.42 1.04.47 1.77.06l12.49-7.14" fill="url(#gp-red)" />
+                      <path d="M14.66 7.32 2.17.18C1.44-.23.79-.18.4.24L11.05 10.92l3.61-3.6z" fill="url(#gp-green)" />
+                    </g>
+                    <text x="40" y="17" fill="#fff" fontFamily="Roboto, Helvetica, Arial, sans-serif" fontSize="7" fontWeight="400">GET IT ON</text>
+                    <text x="40" y="30" fill="#fff" fontFamily="Roboto, Helvetica, Arial, sans-serif" fontSize="14" fontWeight="600">Google Play</text>
                   </svg>
-                  <div className="text-left leading-tight">
-                    <p className="text-[9px] opacity-80 uppercase tracking-wide">Get it on</p>
-                    <p className="text-[15px] font-semibold tracking-tight">Google Play</p>
-                  </div>
-                </button>
+                </a>
               </div>
             </div>
           </motion.div>
