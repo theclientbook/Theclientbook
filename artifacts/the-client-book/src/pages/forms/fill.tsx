@@ -36,7 +36,10 @@ interface FillContext {
 // schema or DB change.
 const DEFAULT_QUESTIONS: FormQuestion[] = [
   { id: "Full Name", label: "Full Name", type: "text", required: true },
+  // #1688 — address split into two questions (street address + postcode), kept
+  // in sync with the mobile app's DEFAULT_QUESTIONS.
   { id: "Address", label: "Address", type: "text", required: true },
+  { id: "Postcode", label: "Postcode", type: "text", required: true },
   { id: "Date of Birth", label: "Date of Birth", type: "text", required: true },
   { id: "Contact Number", label: "Contact Number", type: "text", required: true },
   { id: "Email Address", label: "Email Address", type: "text", required: true },
