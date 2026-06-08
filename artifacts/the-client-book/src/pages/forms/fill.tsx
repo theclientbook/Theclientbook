@@ -45,6 +45,12 @@ const DEFAULT_QUESTIONS: FormQuestion[] = [
   { id: "Email Address", label: "Email Address", type: "text", required: true },
 ];
 
+// #1879 — these short client-detail fields (name, address, postcode, DOB,
+// contact, email) are single-line answers, so they render as a one-line
+// <Input> rather than a tall <Textarea>. Practitioner-authored free-text
+// questions keep the multi-line textarea (they can need longer answers).
+const SINGLE_LINE_QUESTION_IDS = new Set(DEFAULT_QUESTIONS.map((q) => q.id));
+
 type LoadState =
   | { kind: "loading" }
   | { kind: "error"; message: string }
@@ -228,13 +234,28 @@ export default function FormFillPage() {
                       {q.required && <span className="text-[#C2A3A3] ml-1">*</span>}
                     </Label>
 
-                    {q.type === "text" && (
-                      <Textarea
-                        value={(value as string) ?? ""}
-                        onChange={(e) => setAnswer(q.id, e.target.value)}
-                        className="rounded-xl min-h-[80px]"
-                      />
-                    )}
+                    {q.type === "text" &&
+                      (SINGLE_LINE_QUESTION_IDS.has(q.id) ? (
+                        // #1879 — single-line input for short client-detail fields.
+                        <Input
+                          type={
+                            q.id === "Email Address"
+                              ? "email"
+                              : q.id === "Contact Number"
+                                ? "tel"
+                                : "text"
+                          }
+                          value={(value as string) ?? ""}
+                          onChange={(e) => setAnswer(q.id, e.target.value)}
+                          className="h-12 rounded-xl"
+                        />
+                      ) : (
+                        <Textarea
+                          value={(value as string) ?? ""}
+                          onChange={(e) => setAnswer(q.id, e.target.value)}
+                          className="rounded-xl min-h-[80px]"
+                        />
+                      ))}
 
                     {q.type === "number" && (
                       <Input
