@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { StripePaymentForm } from "@/components/payment/StripePaymentForm";
+import { AutoRenewToggle } from "@/components/payment/AutoRenewToggle";
 import { isAuthenticated } from "@/lib/auth";
 import { apiFetch, redirectToLoginOnExpired } from "@/lib/apiFetch";
 import { usePricing, formatPrice } from "@/lib/pricing";
@@ -34,6 +35,7 @@ export default function SubscriptionMonthly() {
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [autoRenew, setAutoRenew] = useState(true);
   const { pricing } = usePricing();
   const priceLabel = formatPrice(pricing.monthlyPrice, pricing.currency);
 
@@ -51,7 +53,7 @@ export default function SubscriptionMonthly() {
       const res = await apiFetch(`/subscriptions/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: "MONTHLY" }),
+        body: JSON.stringify({ plan: "MONTHLY", autoRenew }),
         onSessionExpired: redirectToLoginOnExpired,
       });
       if (!res.ok) {
@@ -94,7 +96,7 @@ export default function SubscriptionMonthly() {
               <StripePaymentForm
                 plan="MONTHLY"
                 amount={`${priceLabel}/month`}
-                onSuccess={() => navigate("/payment/success?plan=MONTHLY")}
+                onSuccess={() => navigate(`/payment/success?plan=MONTHLY&autoRenew=${autoRenew}`)}
                 onCancel={() => setStep("review")}
               />
             </Elements>
@@ -142,6 +144,13 @@ export default function SubscriptionMonthly() {
               </div>
             ))}
           </div>
+
+          <AutoRenewToggle
+            checked={autoRenew}
+            onChange={setAutoRenew}
+            intervalLabel="every month"
+            disabled={isLoading}
+          />
 
           {error && <p className="text-red-500 text-sm mb-3">{error}</p>}
 

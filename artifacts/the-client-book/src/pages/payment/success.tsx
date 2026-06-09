@@ -12,7 +12,7 @@ function TcbLogo() {
   );
 }
 
-function getNextRenewal(plan: string): string {
+function getPeriodEnd(plan: string): string {
   const d = new Date();
   if (plan === "YEARLY") {
     d.setFullYear(d.getFullYear() + 1);
@@ -31,7 +31,9 @@ export default function PaymentSuccess() {
   const amount = isYearly
     ? `${formatPrice(pricing.yearlyPrice, pricing.currency)} / year`
     : `${formatPrice(pricing.monthlyPrice, pricing.currency)} / month`;
-  const nextRenewal = getNextRenewal(plan);
+  // autoRenew is passed from the subscribe page; default true for safety.
+  const autoRenew = params.get("autoRenew") !== "false";
+  const periodEnd = getPeriodEnd(plan);
 
   return (
     <div className="min-h-screen bg-[#f7f6f4]">
@@ -66,8 +68,10 @@ export default function PaymentSuccess() {
               <span className="text-[13.5px] font-semibold text-[#4a4a4a]">{amount}</span>
             </div>
             <div className="border-t border-[#e8e3e3] flex items-center justify-between pt-[12px] pb-[12px]">
-              <span className="text-[13.5px] text-[#7a7a7a]">Next renewal</span>
-              <span className="text-[13.5px] font-semibold text-[#4a4a4a]">{nextRenewal}</span>
+              <span className="text-[13.5px] text-[#7a7a7a]">
+                {autoRenew ? "Next renewal" : "Access until"}
+              </span>
+              <span className="text-[13.5px] font-semibold text-[#4a4a4a]">{periodEnd}</span>
             </div>
             <div className="border-t border-[#e8e3e3] flex items-center justify-between pt-[12px] pb-[12px]">
               <span className="text-[13.5px] text-[#7a7a7a]">Status</span>

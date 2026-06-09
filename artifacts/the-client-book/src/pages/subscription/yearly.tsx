@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { StripePaymentForm } from "@/components/payment/StripePaymentForm";
+import { AutoRenewToggle } from "@/components/payment/AutoRenewToggle";
 import { isAuthenticated } from "@/lib/auth";
 import { apiFetch, redirectToLoginOnExpired } from "@/lib/apiFetch";
 import { usePricing, formatPrice, currencySymbol } from "@/lib/pricing";
@@ -34,6 +35,7 @@ export default function SubscriptionYearly() {
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [autoRenew, setAutoRenew] = useState(true);
   const { pricing } = usePricing();
   const yearlyLabel = formatPrice(pricing.yearlyPrice, pricing.currency);
   const sym = currencySymbol(pricing.currency);
@@ -54,7 +56,7 @@ export default function SubscriptionYearly() {
       const res = await apiFetch(`/subscriptions/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: "YEARLY" }),
+        body: JSON.stringify({ plan: "YEARLY", autoRenew }),
         onSessionExpired: redirectToLoginOnExpired,
       });
       if (!res.ok) {
@@ -97,7 +99,7 @@ export default function SubscriptionYearly() {
               <StripePaymentForm
                 plan="YEARLY"
                 amount={`${yearlyLabel}/year`}
-                onSuccess={() => navigate("/payment/success?plan=YEARLY")}
+                onSuccess={() => navigate(`/payment/success?plan=YEARLY&autoRenew=${autoRenew}`)}
                 onCancel={() => setStep("review")}
               />
             </Elements>
@@ -151,6 +153,13 @@ export default function SubscriptionYearly() {
               </div>
             ))}
           </div>
+
+          <AutoRenewToggle
+            checked={autoRenew}
+            onChange={setAutoRenew}
+            intervalLabel="every year"
+            disabled={isLoading}
+          />
 
           {error && <p className="text-red-500 text-sm mb-3">{error}</p>}
 
