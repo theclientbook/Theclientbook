@@ -6,6 +6,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { PasswordInput } from "@/components/ui/PasswordInput";
+import { LegalLinkModal } from "@/components/legal/LegalLinkModal";
+import { termsDoc } from "@/content/legal/terms";
+import { privacyDoc } from "@/content/legal/privacy";
+import { dpaDoc } from "@/content/legal/dpa";
 
 export default function SignUp() {
   const [, navigate] = useLocation();
@@ -171,9 +175,7 @@ export default function SignUp() {
               />
               <Label htmlFor="terms" className="text-xs text-[#9a9a9a] leading-relaxed font-normal cursor-pointer">
                 I agree to the{" "}
-                <a href="/terms" className="text-[#4A4A4A] underline underline-offset-2 hover:text-[#C2A3A3]">
-                  Terms of Service
-                </a>
+                <LegalLinkModal doc={termsDoc}>Terms of Service</LegalLinkModal>
                 .
               </Label>
             </div>
@@ -187,9 +189,7 @@ export default function SignUp() {
               />
               <Label htmlFor="privacy" className="text-xs text-[#9a9a9a] leading-relaxed font-normal cursor-pointer">
                 I have read the{" "}
-                <a href="/privacy" className="text-[#4A4A4A] underline underline-offset-2 hover:text-[#C2A3A3]">
-                  Privacy Policy
-                </a>
+                <LegalLinkModal doc={privacyDoc}>Privacy Policy</LegalLinkModal>
                 .
               </Label>
             </div>
@@ -209,9 +209,7 @@ export default function SignUp() {
             {/* Data Processing Agreement notice */}
             <p className="text-xs text-[#9a9a9a] leading-relaxed">
               By creating an account, you also agree to our{" "}
-              <a href="/dpa" className="text-[#4A4A4A] underline underline-offset-2 hover:text-[#C2A3A3]">
-                Data Processing Agreement
-              </a>
+              <LegalLinkModal doc={dpaDoc}>Data Processing Agreement</LegalLinkModal>
               , which forms part of our Terms of Service.
             </p>
 
