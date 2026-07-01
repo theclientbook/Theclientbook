@@ -10,6 +10,9 @@ import { AutoRenewToggle } from "@/components/payment/AutoRenewToggle";
 import { isAuthenticated } from "@/lib/auth";
 import { apiFetch, redirectToLoginOnExpired } from "@/lib/apiFetch";
 import { usePricing, formatPrice, currencySymbol } from "@/lib/pricing";
+import { LegalLinkModal } from "@/components/legal/LegalLinkModal";
+import { termsDoc } from "@/content/legal/terms";
+import { privacyDoc } from "@/content/legal/privacy";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PK ?? "");
 
@@ -179,13 +182,9 @@ export default function SubscriptionYearly() {
             />
             <Label htmlFor="terms-yearly" className="text-[11px] text-[#9e9e9e] leading-relaxed font-normal cursor-pointer">
               I agree to the{" "}
-              <a href="/terms" className="text-[#4a4a4a] underline underline-offset-2 hover:text-[#c2a3a3]">
-                Terms of Service
-              </a>{" "}
+              <LegalLinkModal doc={termsDoc}>Terms of Service</LegalLinkModal>{" "}
               and{" "}
-              <a href="/privacy" className="text-[#4a4a4a] underline underline-offset-2 hover:text-[#c2a3a3]">
-                Privacy Policy
-              </a>
+              <LegalLinkModal doc={privacyDoc}>Privacy Policy</LegalLinkModal>
               .
             </Label>
           </div>
