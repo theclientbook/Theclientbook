@@ -235,7 +235,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
-                className="relative flex-shrink-0 object-contain bg-transparent snap-center"
+                className="relative flex-shrink-0 w-full h-full bg-transparent snap-center"
                 style={{
                   width: "260px",
                   height: "auto",

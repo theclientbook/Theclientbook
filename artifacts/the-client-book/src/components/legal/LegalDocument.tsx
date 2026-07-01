@@ -12,11 +12,33 @@ import type { LegalBlock, LegalDoc } from "@/content/legal/types";
 //  - "page" (default): heading sizes match the standalone legal pages exactly.
 //  - "modal": slightly smaller title for the dialog. Section body is unchanged.
 
+// Turn any email address inside legal copy (e.g. hello@theclientbookapp.com)
+// into a clickable mailto link. Applied to every rendered string, so contact
+// addresses are tappable on all three routes AND the signup modal.
+const EMAIL_SPLIT = /([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g;
+const EMAIL_TEST = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+function linkifyEmails(text: string) {
+  return text.split(EMAIL_SPLIT).map((part, i) =>
+    EMAIL_TEST.test(part) ? (
+      <a
+        key={i}
+        href={`mailto:${part}`}
+        className="text-[#4A4A4A] underline underline-offset-2 hover:text-[#C2A3A3]"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 function renderBlock(block: LegalBlock, index: number) {
   if (typeof block === "string") {
     return (
       <p key={index} className="text-muted-foreground leading-relaxed">
-        {block}
+        {linkifyEmails(block)}
       </p>
     );
   }
@@ -24,12 +46,12 @@ function renderBlock(block: LegalBlock, index: number) {
     <div key={index}>
       {block.intro && (
         <p className="text-muted-foreground leading-relaxed mb-2">
-          {block.intro}
+          {linkifyEmails(block.intro)}
         </p>
       )}
       <ul className="list-disc pl-6 space-y-1 text-muted-foreground leading-relaxed">
         {block.bullets.map((item, i) => (
-          <li key={i}>{item}</li>
+          <li key={i}>{linkifyEmails(item)}</li>
         ))}
       </ul>
     </div>
