@@ -59,6 +59,7 @@ export function Footer() {
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link href="/privacy" className="text-sm text-muted-foreground hover:text-foreground">Privacy Policy</Link>
             <Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground">Terms of Service</Link>
+            <Link href="/dpa" className="text-sm text-muted-foreground hover:text-foreground">Data Processing Agreement</Link>
           </div>
         </div>
       </div>

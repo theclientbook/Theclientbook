@@ -15,6 +15,7 @@ import About from "@/pages/about";
 import FAQ from "@/pages/faq";
 import Terms from "@/pages/terms";
 import Privacy from "@/pages/privacy";
+import Dpa from "@/pages/dpa";
 
 import Login from "@/pages/login";
 
@@ -74,6 +75,7 @@ function Router() {
           <Route path="/faq" component={FAQ} />
           <Route path="/terms" component={Terms} />
           <Route path="/privacy" component={Privacy} />
+          <Route path="/dpa" component={Dpa} />
 
           <Route path="/login" component={Login} />
 

@@ -14,7 +14,9 @@ export default function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [agreeTerms, setAgreeTerms] = useState(false);
+  const [readPrivacy, setReadPrivacy] = useState(false);
+  const [confirmController, setConfirmController] = useState(false);
   const [error, setError] = useState("");
   const [isPending, setIsPending] = useState(false);
 
@@ -33,8 +35,8 @@ export default function SignUp() {
       setError("Password must include uppercase, lowercase, and a number.");
       return;
     }
-    if (!termsAccepted) {
-      setError("You must accept the Terms & Conditions to continue.");
+    if (!agreeTerms || !readPrivacy || !confirmController) {
+      setError("Please accept all three agreements to continue.");
       return;
     }
     setIsPending(true);
@@ -159,20 +161,32 @@ export default function SignUp() {
 
             {error && <p className="text-red-500 text-sm">{error}</p>}
 
-            {/* Terms — mandatory acceptance (Odoo #2425) */}
+            {/* Terms — three mandatory acceptances (Odoo #2425) */}
             <div className="flex items-start gap-2.5">
               <Checkbox
                 id="terms"
-                checked={termsAccepted}
-                onCheckedChange={(v) => setTermsAccepted(v === true)}
+                checked={agreeTerms}
+                onCheckedChange={(v) => setAgreeTerms(v === true)}
                 className="mt-0.5 border-[#C2A3A3] data-[state=checked]:bg-[#C2A3A3] data-[state=checked]:border-[#C2A3A3]"
               />
               <Label htmlFor="terms" className="text-xs text-[#9a9a9a] leading-relaxed font-normal cursor-pointer">
                 I agree to the{" "}
                 <a href="/terms" className="text-[#4A4A4A] underline underline-offset-2 hover:text-[#C2A3A3]">
                   Terms of Service
-                </a>{" "}
-                and{" "}
+                </a>
+                .
+              </Label>
+            </div>
+
+            <div className="flex items-start gap-2.5">
+              <Checkbox
+                id="privacy"
+                checked={readPrivacy}
+                onCheckedChange={(v) => setReadPrivacy(v === true)}
+                className="mt-0.5 border-[#C2A3A3] data-[state=checked]:bg-[#C2A3A3] data-[state=checked]:border-[#C2A3A3]"
+              />
+              <Label htmlFor="privacy" className="text-xs text-[#9a9a9a] leading-relaxed font-normal cursor-pointer">
+                I have read the{" "}
                 <a href="/privacy" className="text-[#4A4A4A] underline underline-offset-2 hover:text-[#C2A3A3]">
                   Privacy Policy
                 </a>
@@ -180,10 +194,31 @@ export default function SignUp() {
               </Label>
             </div>
 
+            <div className="flex items-start gap-2.5">
+              <Checkbox
+                id="controller"
+                checked={confirmController}
+                onCheckedChange={(v) => setConfirmController(v === true)}
+                className="mt-0.5 border-[#C2A3A3] data-[state=checked]:bg-[#C2A3A3] data-[state=checked]:border-[#C2A3A3]"
+              />
+              <Label htmlFor="controller" className="text-xs text-[#9a9a9a] leading-relaxed font-normal cursor-pointer">
+                I confirm that I am the Data Controller for the client information I upload and that I have obtained all necessary consents and lawful bases required under applicable data protection laws.
+              </Label>
+            </div>
+
+            {/* Data Processing Agreement notice */}
+            <p className="text-xs text-[#9a9a9a] leading-relaxed">
+              By creating an account, you also agree to our{" "}
+              <a href="/dpa" className="text-[#4A4A4A] underline underline-offset-2 hover:text-[#C2A3A3]">
+                Data Processing Agreement
+              </a>
+              , which forms part of our Terms of Service.
+            </p>
+
             {/* Submit */}
             <Button
               type="submit"
-              disabled={isPending || !termsAccepted}
+              disabled={isPending || !agreeTerms || !readPrivacy || !confirmController}
               className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-xl h-12 text-sm font-medium mt-1 w-full gap-2"
             >
               {isPending ? "Creating account…" : (
