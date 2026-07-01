@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 
 export default function SignUp() {
@@ -13,6 +14,7 @@ export default function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [error, setError] = useState("");
   const [isPending, setIsPending] = useState(false);
 
@@ -31,6 +33,10 @@ export default function SignUp() {
       setError("Password must include uppercase, lowercase, and a number.");
       return;
     }
+    if (!termsAccepted) {
+      setError("You must accept the Terms & Conditions to continue.");
+      return;
+    }
     setIsPending(true);
     try {
       const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/register`, {
@@ -42,6 +48,7 @@ export default function SignUp() {
           confirmPassword,
           firstName: firstName || undefined,
           name: firstName && lastName ? `${firstName} ${lastName}` : firstName || undefined,
+          termsAccepted: true,
         }),
       });
       const json = await res.json();
@@ -152,23 +159,31 @@ export default function SignUp() {
 
             {error && <p className="text-red-500 text-sm">{error}</p>}
 
-            {/* Terms */}
-            <p className="text-xs text-[#9a9a9a] leading-relaxed">
-              By creating an account you agree to our{" "}
-              <a href="/terms" className="text-[#4A4A4A] underline underline-offset-2 hover:text-[#C2A3A3]">
-                Terms of Service
-              </a>{" "}
-              and{" "}
-              <a href="/privacy" className="text-[#4A4A4A] underline underline-offset-2 hover:text-[#C2A3A3]">
-                Privacy Policy
-              </a>
-              .
-            </p>
+            {/* Terms — mandatory acceptance (Odoo #2425) */}
+            <div className="flex items-start gap-2.5">
+              <Checkbox
+                id="terms"
+                checked={termsAccepted}
+                onCheckedChange={(v) => setTermsAccepted(v === true)}
+                className="mt-0.5 border-[#C2A3A3] data-[state=checked]:bg-[#C2A3A3] data-[state=checked]:border-[#C2A3A3]"
+              />
+              <Label htmlFor="terms" className="text-xs text-[#9a9a9a] leading-relaxed font-normal cursor-pointer">
+                I agree to the{" "}
+                <a href="/terms" className="text-[#4A4A4A] underline underline-offset-2 hover:text-[#C2A3A3]">
+                  Terms of Service
+                </a>{" "}
+                and{" "}
+                <a href="/privacy" className="text-[#4A4A4A] underline underline-offset-2 hover:text-[#C2A3A3]">
+                  Privacy Policy
+                </a>
+                .
+              </Label>
+            </div>
 
             {/* Submit */}
             <Button
               type="submit"
-              disabled={isPending}
+              disabled={isPending || !termsAccepted}
               className="bg-[#C2A3A3] text-white hover:bg-[#b09191] rounded-xl h-12 text-sm font-medium mt-1 w-full gap-2"
             >
               {isPending ? "Creating account…" : (

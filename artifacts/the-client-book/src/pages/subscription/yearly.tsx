@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { StripePaymentForm } from "@/components/payment/StripePaymentForm";
@@ -36,6 +38,7 @@ export default function SubscriptionYearly() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [autoRenew, setAutoRenew] = useState(true);
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const { pricing } = usePricing();
   const yearlyLabel = formatPrice(pricing.yearlyPrice, pricing.currency);
   const sym = currencySymbol(pricing.currency);
@@ -50,13 +53,17 @@ export default function SubscriptionYearly() {
   }, [navigate]);
 
   const handleNext = async () => {
-    setIsLoading(true);
     setError("");
+    if (!termsAccepted) {
+      setError("You must accept the Terms & Conditions to continue.");
+      return;
+    }
+    setIsLoading(true);
     try {
       const res = await apiFetch(`/subscriptions/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: "YEARLY", autoRenew }),
+        body: JSON.stringify({ plan: "YEARLY", autoRenew, termsAccepted: true }),
         onSessionExpired: redirectToLoginOnExpired,
       });
       if (!res.ok) {
@@ -161,11 +168,33 @@ export default function SubscriptionYearly() {
             disabled={isLoading}
           />
 
+          {/* Terms — mandatory acceptance (Odoo #2425) */}
+          <div className="flex items-start gap-2.5 mb-[16px]">
+            <Checkbox
+              id="terms-yearly"
+              checked={termsAccepted}
+              onCheckedChange={(v) => setTermsAccepted(v === true)}
+              disabled={isLoading}
+              className="mt-0.5 border-[#c2a3a3] data-[state=checked]:bg-[#c2a3a3] data-[state=checked]:border-[#c2a3a3]"
+            />
+            <Label htmlFor="terms-yearly" className="text-[11px] text-[#9e9e9e] leading-relaxed font-normal cursor-pointer">
+              I agree to the{" "}
+              <a href="/terms" className="text-[#4a4a4a] underline underline-offset-2 hover:text-[#c2a3a3]">
+                Terms of Service
+              </a>{" "}
+              and{" "}
+              <a href="/privacy" className="text-[#4a4a4a] underline underline-offset-2 hover:text-[#c2a3a3]">
+                Privacy Policy
+              </a>
+              .
+            </Label>
+          </div>
+
           {error && <p className="text-red-500 text-sm mb-3">{error}</p>}
 
           <Button
             onClick={handleNext}
-            disabled={isLoading}
+            disabled={isLoading || !termsAccepted}
             className="w-full h-[48px] rounded-full bg-[#c2a3a3] text-white font-semibold text-[14px] hover:bg-[#b09191] shadow-[0px_4px_20px_0px_rgba(194,163,163,0.35)] mb-[10px]"
           >
             {isLoading ? "Setting up…" : "Next →"}
@@ -179,9 +208,6 @@ export default function SubscriptionYearly() {
             </Button>
           </Link>
 
-          <p className="text-center text-[11px] text-[#9e9e9e] mt-[16px]">
-            By continuing you agree to our Terms of Service and Privacy Policy.
-          </p>
         </div>
         </div>
       </main>

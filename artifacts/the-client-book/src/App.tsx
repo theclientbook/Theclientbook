@@ -13,6 +13,8 @@ import Home from "@/pages/home";
 import Pricing from "@/pages/pricing";
 import About from "@/pages/about";
 import FAQ from "@/pages/faq";
+import Terms from "@/pages/terms";
+import Privacy from "@/pages/privacy";
 
 import Login from "@/pages/login";
 
@@ -70,6 +72,8 @@ function Router() {
           <Route path="/pricing" component={Pricing} />
           <Route path="/about" component={About} />
           <Route path="/faq" component={FAQ} />
+          <Route path="/terms" component={Terms} />
+          <Route path="/privacy" component={Privacy} />
 
           <Route path="/login" component={Login} />
 
