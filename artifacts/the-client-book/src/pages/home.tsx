@@ -92,7 +92,7 @@ export default function Home() {
               <div
                 className="absolute"
                 style={{
-                  width: 220, height: 456,
+                  width: 220, aspectRatio: "9 / 19.5",
                   borderRadius: "2.8rem", overflow: "hidden",
                   background: "#111",
                   transform: "rotate(-9deg) translateX(-55px)",
@@ -122,7 +122,7 @@ export default function Home() {
               <div
                 className="absolute rounded-[2.5rem] bg-[#F7F6F4] overflow-hidden"
                 style={{
-                  width: 220,
+                  width: 220, aspectRatio: "9 / 19.5",
                   transform: "rotate(9deg) translateX(55px)",
                   transformOrigin: "bottom center",
                   zIndex: 10,
@@ -130,7 +130,7 @@ export default function Home() {
                   boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.12), 0 0 0 1px rgba(0,0,0,0.25), 0 30px 60px rgba(0,0,0,0.28), 0 8px 20px rgba(0,0,0,0.15)"
                 }}
               >
-                <img src={profileImg} alt="Client profile" style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }} />
+                <img src={profileImg} alt="Client profile" style={{ width: "100%", height: "100%", display: "block", objectFit: "cover" }} />
               </div>
 
               </div>{/* end inner scale wrapper */}
