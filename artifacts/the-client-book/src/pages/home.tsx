@@ -215,9 +215,13 @@ export default function Home() {
           </motion.div>
         </div>
         <div className="md:max-w-[1380px] md:mx-auto md:px-6">
-          <div
+          <motion.div
             className="flex items-start gap-6 md:gap-3 relative overflow-x-auto md:overflow-visible justify-start md:justify-center snap-x snap-mandatory md:snap-none scroll-px-6 px-6 md:px-0 pb-4 md:pb-2 no-scrollbar"
             style={{ WebkitOverflowScrolling: "touch" }}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
           >
             <div className="absolute inset-0 bg-[#F7F6F4] rounded-full blur-3xl opacity-40 -z-10"></div>
             {[
@@ -231,10 +235,7 @@ export default function Home() {
                 src={src}
                 alt={`The Client Book screen ${i + 1}`}
                 loading="lazy"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
+                variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } }}
                 className="relative flex-shrink-0 w-full h-full bg-transparent snap-center"
                 style={{
                   width: "260px",
@@ -244,7 +245,7 @@ export default function Home() {
                 }}
               />
             ))}
-          </div>
+          </motion.div>
           <div className="flex md:hidden justify-center gap-2 mt-4" aria-hidden="true">
             {[0, 1, 2, 3].map((i) => (
               <span key={i} className="w-1.5 h-1.5 rounded-full bg-foreground/25"></span>
