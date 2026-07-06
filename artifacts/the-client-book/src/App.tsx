@@ -65,7 +65,7 @@ function Router() {
   const isMarketing = MARKETING_ROUTES.includes(location);
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen overflow-x-clip">
       <Navbar />
       <div className={`flex-1 flex flex-col ${isMarketing ? '' : 'pt-20'}`}>
         <Switch>
