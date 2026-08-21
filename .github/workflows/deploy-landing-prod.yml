@@ -30,6 +30,12 @@ env:
 
 jobs:
   deploy:
+    # A repo-level self-hosted runner serves exactly one repository, and it is
+    # currently registered to the fork. Without this guard the workflow would,
+    # once merged upstream, queue a job on every push that no runner can ever
+    # claim — a pending check that hangs for 24h. Add the upstream repo here
+    # only after a runner has been registered for it.
+    if: github.repository == 'duyquocinapps/Theclientbook'
     runs-on: [self-hosted, olivia-prod-landing]
     timeout-minutes: 20
 
