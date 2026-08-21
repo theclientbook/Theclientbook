@@ -18,6 +18,12 @@ env:
   APP_DIR: artifacts/the-client-book
   RELEASES: /var/www/olivia-prod/landing-releases
   KEEP_RELEASES: "5"
+  # pnpm 10 is the floor: `overrides` in pnpm-workspace.yaml (73 entries, also
+  # recorded in pnpm-lock.yaml) is a pnpm 10+ feature, and pnpm 9 silently
+  # ignores it, which fails --frozen-lockfile with ERR_PNPM_LOCKFILE_CONFIG_MISMATCH.
+  # Not 11.x: it crashes on this box's Node 20 with ERR_UNKNOWN_BUILTIN_MODULE.
+  # Pinned here rather than installed globally so the box needs no root.
+  PNPM_VERSION: "10.34.5"
   # Publishes the build but leaves the `current` symlink alone while "false".
   # Flip to "true" once a run has been verified end to end.
   FLIP_SYMLINK: "false"
@@ -38,8 +44,14 @@ jobs:
       - name: Restore prod env
         run: cp /etc/olivia-landing/env.production "$APP_DIR/.env.production"
 
+      - name: Toolchain
+        run: |
+          echo "node    $(node -v)"
+          echo "pnpm    $(npx --yes pnpm@$PNPM_VERSION --version)"
+          echo "runner  $(uname -m) $(whoami)"
+
       - name: Install deps
-        run: pnpm install --frozen-lockfile
+        run: npx --yes pnpm@$PNPM_VERSION install --frozen-lockfile
 
       # vite.config.ts reads PORT and BASE_PATH at load time — the build fails
       # without them. pnpm must stay on 9 (11 crashes on Node 20).
