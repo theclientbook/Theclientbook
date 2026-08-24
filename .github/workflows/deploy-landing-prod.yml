@@ -1,0 +1,115 @@
+name: Deploy landing to prod
+
+# Only pushes to main run this. No pull_request / pull_request_target /
+# workflow_dispatch / issue_comment: the runner is self-hosted on the
+# production box, so untrusted code must never be able to trigger it.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-landing-prod
+  cancel-in-progress: false
+
+env:
+  APP_DIR: artifacts/the-client-book
+  RELEASES: /var/www/olivia-prod/landing-releases
+  KEEP_RELEASES: "5"
+  # pnpm 10 is the floor: `overrides` in pnpm-workspace.yaml (73 entries, also
+  # recorded in pnpm-lock.yaml) is a pnpm 10+ feature, and pnpm 9 silently
+  # ignores it, which fails --frozen-lockfile with ERR_PNPM_LOCKFILE_CONFIG_MISMATCH.
+  # Not 11.x: it crashes on this box's Node 20 with ERR_UNKNOWN_BUILTIN_MODULE.
+  # Pinned here rather than installed globally so the box needs no root.
+  PNPM_VERSION: "10.34.5"
+  # Publishes the build but leaves the `current` symlink alone while "false".
+  # Flip to "true" once a run has been verified end to end.
+  FLIP_SYMLINK: "false"
+
+jobs:
+  deploy:
+    # A repo-level self-hosted runner serves exactly one repository, and it is
+    # currently registered to the fork. Without this guard the workflow would,
+    # once merged upstream, queue a job on every push that no runner can ever
+    # claim — a pending check that hangs for 24h. Add the upstream repo here
+    # only after a runner has been registered for it.
+    if: github.repository == 'duyquocinapps/Theclientbook'
+    runs-on: [self-hosted, olivia-prod-landing]
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # The real VITE_API_URL / VITE_STRIPE_PK live on the box, outside the git
+      # tree, so a commit cannot overwrite them and the repo's dead
+      # `api.olivia.com` placeholder never reaches a build.
+      - name: Restore prod env
+        run: cp /etc/olivia-landing/env.production "$APP_DIR/.env.production"
+
+      - name: Toolchain
+        run: |
+          echo "node    $(node -v)"
+          echo "pnpm    $(npx --yes pnpm@$PNPM_VERSION --version)"
+          echo "runner  $(uname -m) $(whoami)"
+
+      - name: Install deps
+        run: npx --yes pnpm@$PNPM_VERSION install --frozen-lockfile
+
+      # vite.config.ts reads PORT and BASE_PATH at load time — the build fails
+      # without them. pnpm must stay on 9 (11 crashes on Node 20).
+      - name: Build
+        working-directory: ${{ env.APP_DIR }}
+        run: PORT=3000 BASE_PATH=/ NODE_ENV=production npx vite build --config vite.config.ts
+
+      - name: Verify build output
+        run: |
+          out="$APP_DIR/dist/public"
+          test -f "$out/index.html" || { echo "no index.html"; exit 1; }
+          python3 - "$out" <<'PY'
+          import pathlib, re, sys
+          out = pathlib.Path(sys.argv[1])
+          html = (out / "index.html").read_text()
+          refs = set(re.findall(r'(?:src|href)="(/[^"]+\.(?:js|css))"', html))
+          if not refs:
+              sys.exit("index.html references no js/css bundle")
+          missing = [r for r in refs if not (out / r.lstrip("/")).is_file()]
+          if missing:
+              sys.exit("index.html points at files that were not built: %s" % missing)
+          print("%d referenced bundle(s) present, %d files total"
+                % (len(refs), sum(1 for _ in out.rglob("*") if _.is_file())))
+          PY
+
+      - name: Publish release
+        run: |
+          dest="$RELEASES/$GITHUB_SHA"
+          rm -rf "$dest"
+          mkdir -p "$dest"
+          rsync -a "$APP_DIR/dist/public/" "$dest/"
+          echo "published $(find "$dest" -type f | wc -l) files to $dest"
+
+      - name: Flip current symlink
+        if: ${{ env.FLIP_SYMLINK == 'true' }}
+        run: |
+          prev=$(readlink -f "$RELEASES/current" || true)
+          ln -sfn "$RELEASES/$GITHUB_SHA" "$RELEASES/current"
+          echo "current -> $(readlink "$RELEASES/current")"
+          code=$(curl -fsS -o /dev/null -w '%{http_code}' https://theclientbook.app/ || echo 000)
+          if [ "$code" != "200" ]; then
+            echo "smoke test returned $code — rolling back"
+            [ -n "$prev" ] && ln -sfn "$prev" "$RELEASES/current"
+            exit 1
+          fi
+          echo "smoke test 200"
+
+      - name: Prune old releases
+        run: |
+          cd "$RELEASES"
+          keep=$(readlink current 2>/dev/null | xargs -r basename || true)
+          ls -1dt */ 2>/dev/null | sed 's#/##' | tail -n +$((KEEP_RELEASES + 1)) \
+            | grep -vx "$keep" \
+            | xargs -r rm -rf
+          echo "releases kept: $(ls -1d */ 2>/dev/null | wc -l)"

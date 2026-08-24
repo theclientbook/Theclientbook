@@ -8,6 +8,20 @@
 import * as zod from "zod";
 
 /**
+ * Submit an email to the waitlist
+ * @summary Join waitlist
+ */
+export const JoinWaitlistBody = zod.object({
+  email: zod.string().email(),
+  source: zod.enum([
+    "pricing_monthly",
+    "pricing_yearly",
+    "appstore",
+    "playstore",
+  ]),
+});
+
+/**
  * Returns server health status
  * @summary Health check
  */

@@ -5,12 +5,39 @@ info:
   version: 0.1.0
   description: API specification
 servers:
-  - url: /api
+  - url: /
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: waitlist
+    description: Waitlist operations
 paths:
+  /waitlist:
+    post:
+      operationId: joinWaitlist
+      tags: [waitlist]
+      summary: Join waitlist
+      description: Submit an email to the waitlist
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WaitlistRequest"
+      responses:
+        "201":
+          description: Successfully joined waitlist
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WaitlistResponse"
+        "409":
+          description: Email already on waitlist
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WaitlistResponse"
   /healthz:
     get:
       operationId: healthCheck
@@ -26,6 +53,30 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    WaitlistRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        source:
+          type: string
+          enum: [pricing_monthly, pricing_yearly, appstore, playstore]
+      required:
+        - email
+        - source
+    WaitlistResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        alreadyJoined:
+          type: boolean
+      required:
+        - success
+        - message
     HealthStatus:
       type: object
       properties:

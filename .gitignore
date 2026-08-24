@@ -47,3 +47,10 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# AI Agent files (local only, not for repo)
+CLAUDE.md
+AGENTS.md
+.beads/
+.gitnexus/
+openspec/

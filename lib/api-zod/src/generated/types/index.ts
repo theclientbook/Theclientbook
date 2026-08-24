@@ -7,3 +7,6 @@
  */
 
 export * from "./healthStatus";
+export * from "./waitlistRequest";
+export * from "./waitlistRequestSource";
+export * from "./waitlistResponse";

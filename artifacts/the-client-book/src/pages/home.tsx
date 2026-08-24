@@ -1,23 +1,20 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { motion, type Variants } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { FileText, Users, Image as ImageIcon, Bell, CheckCircle2 } from "lucide-react";
-import splashImg from "@assets/IMG_8623_1776534113003.jpeg";
+import splashImg from "@assets/hero-splash.jpeg";
+import profileImg from "@assets/hero-profile.jpeg";
 import appIconImg from "@assets/03592303-985F-4457-BED8-EF0D710F657A_1776517034307.png";
-
-function TileIcon({ name }: { name: string }) {
-  const cls = "w-5 h-5 text-[#C2A3A3]";
-  const s = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "#C2A3A3", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  if (name === "user") return <svg {...s} className={cls}><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>;
-  if (name === "file") return <svg {...s} className={cls}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>;
-  if (name === "heart") return <svg {...s} className={cls}><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>;
-  if (name === "clipboard") return <svg {...s} className={cls}><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>;
-  if (name === "image") return <svg {...s} className={cls}><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>;
-  if (name === "clock") return <svg {...s} className={cls}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>;
-  return null;
-}
+import { WaitlistModal } from "@/components/WaitlistModal";
+import type { WaitlistRequest } from "@workspace/api-client-react";
 
 export default function Home() {
+  const [waitlist, setWaitlist] = useState<{ open: boolean; source: WaitlistRequest["source"] }>({ open: false, source: "appstore" });
+
+  const openWaitlist = (source: WaitlistRequest["source"]) => setWaitlist({ open: true, source });
+  const closeWaitlist = () => setWaitlist((w) => ({ ...w, open: false }));
+
   const container: Variants = {
     hidden: { opacity: 0 },
     show: {
@@ -34,6 +31,7 @@ export default function Home() {
   };
 
   return (
+    <>
     <main className="w-full flex flex-col min-h-screen pt-20">
       
       {/* Hero Section */}
@@ -90,12 +88,16 @@ export default function Home() {
               {/* Inner wrapper — scales down on mobile */}
               <div className="absolute inset-0 flex justify-center items-center scale-[0.71] lg:scale-100">
 
-              {/* Splash phone — fanned left (behind) */}
+              {/* Splash phone — fanned left (behind). Full-bleed real screenshot
+                  (its own status bar + nav), so no fake chrome; frame ratio matches
+                  the screenshot (1080/2187) so object-fit:cover shows the whole
+                  screen with no side crop. #2767 — was cropping / double status bar. */}
               <div
-                className="absolute"
+                className="absolute overflow-hidden"
                 style={{
-                  width: 220, height: 456,
-                  borderRadius: "2.8rem", overflow: "hidden",
+                  width: 220, aspectRatio: "740 / 1600",
+                  borderRadius: "2.8rem",
+                  border: "2.5px solid #1c1c1e",
                   background: "#111",
                   transform: "rotate(-9deg) translateX(-55px)",
                   transformOrigin: "bottom center",
@@ -103,28 +105,14 @@ export default function Home() {
                   boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08), 0 0 0 1px rgba(0,0,0,0.3), 0 30px 60px rgba(0,0,0,0.35), 0 8px 20px rgba(0,0,0,0.2)"
                 }}
               >
-                <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-center" style={{ height: 28, background: "#111" }}>
-                  <div className="w-16 h-1 rounded-full bg-[#2a2a2a]" />
-                </div>
-                <div className="absolute inset-0 overflow-hidden" style={{ top: 28 }}>
-                  <img src={splashImg} alt="Build client relationships" style={{ position: "absolute", width: 254, top: -44, left: -17 }} />
-                </div>
-                <div className="absolute left-0 right-0 z-10 flex items-center justify-between px-5" style={{ top: 28, height: 22 }}>
-                  <span className="text-[9px] font-semibold text-white">9:41</span>
-                  <div className="flex items-center gap-1">
-                    <svg width="10" height="7" viewBox="0 0 12 9" fill="none"><rect x="0" y="3" width="2" height="6" rx="0.5" fill="white"/><rect x="3" y="2" width="2" height="7" rx="0.5" fill="white"/><rect x="6" y="1" width="2" height="8" rx="0.5" fill="white"/><rect x="9" y="0" width="2" height="9" rx="0.5" fill="white" opacity="0.4"/></svg>
-                    <svg width="10" height="7" viewBox="0 0 14 10" fill="white"><path d="M7 1.5C9.5 1.5 11.7 2.6 13.2 4.4L14 3.5C12.3 1.3 9.8 0 7 0C4.2 0 1.7 1.3 0 3.5L0.8 4.4C2.3 2.6 4.5 1.5 7 1.5Z"/><path d="M7 4.5C8.7 4.5 10.2 5.2 11.3 6.3L12.1 5.4C10.8 4.1 9 3.3 7 3.3C5 3.3 3.2 4.1 1.9 5.4L2.7 6.3C3.8 5.2 5.3 4.5 7 4.5Z"/><circle cx="7" cy="8.5" r="1.5"/></svg>
-                    <svg width="18" height="7" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="2" stroke="white" strokeWidth="1.2"/><rect x="1.5" y="2.5" width="15" height="7" rx="1.2" fill="white"/><path d="M22 4.5V7.5C23.1 7.1 23.1 4.9 22 4.5Z" fill="white" opacity="0.4"/></svg>
-                  </div>
-                </div>
-                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-20 h-1 rounded-full bg-white/30 z-20" />
+                <img src={splashImg} alt="Maison Élan welcome screen" style={{ width: "100%", height: "100%", display: "block", objectFit: "cover" }} />
               </div>
 
               {/* Profile phone — fanned right (front) */}
               <div
                 className="absolute rounded-[2.5rem] bg-[#F7F6F4] overflow-hidden"
                 style={{
-                  width: 220,
+                  width: 220, aspectRatio: "740 / 1600",
                   transform: "rotate(9deg) translateX(55px)",
                   transformOrigin: "bottom center",
                   zIndex: 10,
@@ -132,56 +120,7 @@ export default function Home() {
                   boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.12), 0 0 0 1px rgba(0,0,0,0.25), 0 30px 60px rgba(0,0,0,0.28), 0 8px 20px rgba(0,0,0,0.15)"
                 }}
               >
-                <div className="flex items-center justify-between px-4 pt-3 pb-1 bg-[#F7F6F4]">
-                  <span className="text-[9px] font-semibold text-[#4A4A4A]">9:41</span>
-                  <div className="flex items-center gap-1">
-                    <svg width="10" height="8" viewBox="0 0 12 9" fill="none"><rect x="0" y="3" width="2" height="6" rx="0.5" fill="#4A4A4A"/><rect x="3" y="2" width="2" height="7" rx="0.5" fill="#4A4A4A"/><rect x="6" y="1" width="2" height="8" rx="0.5" fill="#4A4A4A"/><rect x="9" y="0" width="2" height="9" rx="0.5" fill="#4A4A4A" opacity="0.3"/></svg>
-                    <svg width="10" height="8" viewBox="0 0 14 10" fill="#4A4A4A"><path d="M7 1.5C9.5 1.5 11.7 2.6 13.2 4.4L14 3.5C12.3 1.3 9.8 0 7 0C4.2 0 1.7 1.3 0 3.5L0.8 4.4C2.3 2.6 4.5 1.5 7 1.5Z"/><path d="M7 4.5C8.7 4.5 10.2 5.2 11.3 6.3L12.1 5.4C10.8 4.1 9 3.3 7 3.3C5 3.3 3.2 4.1 1.9 5.4L2.7 6.3C3.8 5.2 5.3 4.5 7 4.5Z"/><circle cx="7" cy="8.5" r="1.5"/></svg>
-                    <svg width="18" height="8" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="2" stroke="#4A4A4A" strokeWidth="1.2"/><rect x="1.5" y="2.5" width="15" height="7" rx="1.2" fill="#4A4A4A"/><path d="M22 4.5V7.5C23.1 7.1 23.1 4.9 22 4.5Z" fill="#4A4A4A" opacity="0.4"/></svg>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between px-4 py-1">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C2A3A3" strokeWidth="2" strokeLinecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-                  <span className="text-[9px] font-semibold tracking-widest text-[#4A4A4A] uppercase">Client Profile</span>
-                  <span className="text-[9px] font-semibold text-[#C2A3A3]">Edit</span>
-                </div>
-                <div className="flex flex-col items-center pt-3 pb-3">
-                  <div className="w-14 h-14 rounded-full bg-[#C2A3A3] flex items-center justify-center mb-2 shadow-sm">
-                    <span className="text-white font-semibold text-base tracking-wide">SJ</span>
-                  </div>
-                  <p className="font-brand text-[17px] font-medium text-[#4A4A4A] leading-tight">Sarah Johnson</p>
-                  <p className="text-[8px] tracking-widest text-[#C2A3A3] uppercase mt-0.5">Member Since 2021</p>
-                </div>
-                <div className="mx-3 mb-3 bg-[#C2A3A3] rounded-xl px-3 py-2.5 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-5 h-5 rounded-full bg-white/30 flex items-center justify-center">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-semibold text-white leading-none">Important Notes</p>
-                      <p className="text-[8px] text-white/80 mt-0.5">Allergies, alerts &amp; key info</p>
-                    </div>
-                  </div>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round"><path d="M9 18l6-6-6-6"/></svg>
-                </div>
-                <div className="grid grid-cols-2 gap-2 px-3 pb-4">
-                  {[
-                    { icon: "user", label: "Personal Info", sub: "" },
-                    { icon: "file", label: "Consultation Form", sub: "" },
-                    { icon: "heart", label: "Relationship Notes", sub: "GIFTS & MILESTONES" },
-                    { icon: "clipboard", label: "Treatment History", sub: "SESSION NOTES" },
-                    { icon: "image", label: "Photos", sub: "BEFORE & AFTERS" },
-                    { icon: "clock", label: "AM/PM Routine", sub: "DAILY REGIMEN" },
-                  ].map(({ icon, label, sub }) => (
-                    <div key={label} className="bg-white rounded-2xl p-3 flex flex-col gap-1.5 shadow-sm">
-                      <TileIcon name={icon} />
-                      <div>
-                        <p className="text-[9px] font-semibold text-[#4A4A4A] leading-tight">{label}</p>
-                        {sub && <p className="text-[7px] text-[#C2A3A3] tracking-wider uppercase mt-0.5">{sub}</p>}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <img src={profileImg} alt="Client profile" style={{ width: "100%", height: "100%", display: "block", objectFit: "cover" }} />
               </div>
 
               </div>{/* end inner scale wrapper */}
@@ -248,14 +187,14 @@ export default function Home() {
       </section>
 
       {/* App Mockup Showcase */}
-      <section id="see-it" className="py-20 bg-white overflow-hidden">
+      <section id="see-it" className="pt-32 pb-20 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-center max-w-2xl mx-auto mb-14"
+            className="text-center max-w-2xl mx-auto mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-brand font-medium mb-4 text-foreground">
               Inside The Client Book.
@@ -264,74 +203,44 @@ export default function Home() {
               See how your entire client workflow comes together.
             </p>
           </motion.div>
-
-          <div className="flex justify-center items-stretch gap-4 relative overflow-x-auto pb-2">
+        </div>
+        <div className="md:max-w-[1380px] md:mx-auto md:px-6">
+          <motion.div
+            className="flex items-start gap-6 md:gap-3 relative overflow-x-auto md:overflow-visible justify-start md:justify-center snap-x snap-mandatory md:snap-none scroll-px-6 px-6 md:px-0 pb-4 md:pb-2 no-scrollbar"
+            style={{ WebkitOverflowScrolling: "touch" }}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
+          >
             <div className="absolute inset-0 bg-[#F7F6F4] rounded-full blur-3xl opacity-40 -z-10"></div>
-            {[0, 1, 2, 3].map((i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
-                className="relative flex-shrink-0 rounded-[2.2rem] bg-[#F7F6F4] overflow-hidden"
+            {[
+              "/images/showcase-1.png",
+              "/images/showcase-3.png",
+              "/images/showcase-4.png",
+              "/images/showcase-2.png",
+            ].map((src, i) => (
+              <motion.img
+                key={src}
+                src={src}
+                alt={`The Client Book screen ${i + 1}`}
+                loading="lazy"
+                variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } }}
+                className="relative flex-shrink-0 w-full h-full bg-transparent snap-center"
                 style={{
-                  width: "165px",
-                  border: "2px solid #1c1c1e",
-                  boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.12), 0 0 0 1px rgba(0,0,0,0.2), 0 20px 40px rgba(0,0,0,0.22), 0 6px 14px rgba(0,0,0,0.12)"
+                  width: "260px",
+                  height: "auto",
+                  maxHeight: "640px",
+                  borderRadius: "2rem",
+                  border: "0.25px solid #C2A3A3",
+                  filter: "drop-shadow(0 24px 48px rgba(0,0,0,0.16)) drop-shadow(0 8px 16px rgba(0,0,0,0.08))",
                 }}
-              >
-                <div className="flex items-center justify-between px-3 pt-2.5 pb-1 bg-[#F7F6F4]">
-                  <span className="text-[8px] font-semibold text-[#4A4A4A]">9:41</span>
-                  <div className="flex items-center gap-1">
-                    <svg width="9" height="7" viewBox="0 0 12 9" fill="none"><rect x="0" y="3" width="2" height="6" rx="0.5" fill="#4A4A4A"/><rect x="3" y="2" width="2" height="7" rx="0.5" fill="#4A4A4A"/><rect x="6" y="1" width="2" height="8" rx="0.5" fill="#4A4A4A"/><rect x="9" y="0" width="2" height="9" rx="0.5" fill="#4A4A4A" opacity="0.3"/></svg>
-                    <svg width="9" height="7" viewBox="0 0 14 10" fill="#4A4A4A"><path d="M7 1.5C9.5 1.5 11.7 2.6 13.2 4.4L14 3.5C12.3 1.3 9.8 0 7 0C4.2 0 1.7 1.3 0 3.5L0.8 4.4C2.3 2.6 4.5 1.5 7 1.5Z"/><path d="M7 4.5C8.7 4.5 10.2 5.2 11.3 6.3L12.1 5.4C10.8 4.1 9 3.3 7 3.3C5 3.3 3.2 4.1 1.9 5.4L2.7 6.3C3.8 5.2 5.3 4.5 7 4.5Z"/><circle cx="7" cy="8.5" r="1.5"/></svg>
-                    <svg width="16" height="7" viewBox="0 0 25 12" fill="none"><rect x="0" y="1" width="21" height="10" rx="2" stroke="#4A4A4A" strokeWidth="1.2"/><rect x="1.5" y="2.5" width="15" height="7" rx="1.2" fill="#4A4A4A"/><path d="M22 4.5V7.5C23.1 7.1 23.1 4.9 22 4.5Z" fill="#4A4A4A" opacity="0.4"/></svg>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between px-3 py-1">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C2A3A3" strokeWidth="2" strokeLinecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-                  <span className="text-[8px] font-semibold tracking-widest text-[#4A4A4A] uppercase">Client Profile</span>
-                  <span className="text-[8px] font-semibold text-[#C2A3A3]">Edit</span>
-                </div>
-                <div className="flex flex-col items-center pt-2 pb-2">
-                  <div className="w-11 h-11 rounded-full bg-[#C2A3A3] flex items-center justify-center mb-1.5 shadow-sm">
-                    <span className="text-white font-semibold text-sm tracking-wide">SJ</span>
-                  </div>
-                  <p className="font-brand text-[13px] font-medium text-[#4A4A4A] leading-tight">Sarah Johnson</p>
-                  <p className="text-[7px] tracking-widest text-[#C2A3A3] uppercase mt-0.5">Member Since 2021</p>
-                </div>
-                <div className="mx-2.5 mb-2.5 bg-[#C2A3A3] rounded-xl px-2.5 py-2 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <div className="w-4 h-4 rounded-full bg-white/30 flex items-center justify-center">
-                      <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    </div>
-                    <div>
-                      <p className="text-[9px] font-semibold text-white leading-none">Important Notes</p>
-                      <p className="text-[7px] text-white/80 mt-0.5">Allergies &amp; alerts</p>
-                    </div>
-                  </div>
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round"><path d="M9 18l6-6-6-6"/></svg>
-                </div>
-                <div className="grid grid-cols-2 gap-1.5 px-2.5 pb-3">
-                  {[
-                    { icon: "user", label: "Personal Info", sub: "" },
-                    { icon: "file", label: "Consultation", sub: "" },
-                    { icon: "heart", label: "Relationship", sub: "NOTES" },
-                    { icon: "clipboard", label: "Treatment", sub: "HISTORY" },
-                    { icon: "image", label: "Photos", sub: "BEFORE & AFTER" },
-                    { icon: "clock", label: "AM/PM Routine", sub: "" },
-                  ].map(({ icon, label, sub }) => (
-                    <div key={label} className="bg-white rounded-xl p-2 flex flex-col gap-1 shadow-sm">
-                      <TileIcon name={icon} />
-                      <div>
-                        <p className="text-[8px] font-semibold text-[#4A4A4A] leading-tight">{label}</p>
-                        {sub && <p className="text-[6px] text-[#C2A3A3] tracking-wider uppercase mt-0.5">{sub}</p>}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
+              />
+            ))}
+          </motion.div>
+          <div className="flex md:hidden justify-center gap-2 mt-4" aria-hidden="true">
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className="w-1.5 h-1.5 rounded-full bg-foreground/25"></span>
             ))}
           </div>
         </div>
@@ -461,34 +370,79 @@ export default function Home() {
               </p>
 
               <div className="flex flex-col sm:flex-row items-center md:items-start gap-3">
-                {/* App Store badge */}
+                {/* App Store badge — official Apple spec. TODO(waitlist): swap href for openWaitlist("appstore") when relaunching waitlist gate. */}
                 <a
-                  href="#"
-                  className="flex items-center gap-3 bg-[#4A4A4A] text-white rounded-xl px-5 py-3 hover:bg-[#333] transition-colors"
+                  href="https://testflight.apple.com/join/uxaG8WN8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block transition-transform hover:scale-[1.03] active:scale-[0.98]"
                   aria-label="Download on the App Store"
                 >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                  <svg
+                    role="img"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 120 40"
+                    className="h-[44px] w-auto"
+                  >
+                    <rect width="120" height="40" rx="6" fill="#000" />
+                    <rect x="0.5" y="0.5" width="119" height="39" rx="5.5" fill="none" stroke="#A6A6A6" strokeWidth="0.5" />
+                    <path fill="#fff" d="M26.18 19.65c-.02-2.04 1.67-3.02 1.74-3.07-.95-1.39-2.43-1.58-2.95-1.6-1.25-.13-2.45.74-3.09.74-.65 0-1.63-.72-2.69-.7-1.38.02-2.66.81-3.37 2.05-1.46 2.53-.37 6.27 1.02 8.32.7 1 1.52 2.13 2.6 2.09 1.05-.04 1.45-.67 2.71-.67 1.27 0 1.62.67 2.71.65 1.12-.02 1.83-1.01 2.51-2.02.8-1.15 1.13-2.27 1.14-2.33-.02-.01-2.17-.83-2.19-3.46zM24.16 13.66c.57-.71.95-1.69.85-2.66-.82.03-1.83.55-2.41 1.25-.52.62-.98 1.62-.86 2.58.92.07 1.85-.46 2.42-1.17z" />
+                    <text x="34" y="17" fill="#fff" fontFamily="-apple-system, Helvetica, Arial, sans-serif" fontSize="7" fontWeight="400">Download on the</text>
+                    <text x="34" y="30" fill="#fff" fontFamily="-apple-system, Helvetica, Arial, sans-serif" fontSize="14" fontWeight="600">App Store</text>
                   </svg>
-                  <div className="text-left leading-tight">
-                    <p className="text-[9px] opacity-80 uppercase tracking-wide">Download on the</p>
-                    <p className="text-[15px] font-semibold tracking-tight">App Store</p>
-                  </div>
                 </a>
 
-                {/* Google Play badge */}
+                {/* Google Play badge — official Google spec. TODO(waitlist): swap href for openWaitlist("playstore") when relaunching waitlist gate. */}
                 <a
-                  href="#"
-                  className="flex items-center gap-3 bg-[#4A4A4A] text-white rounded-xl px-5 py-3 hover:bg-[#333] transition-colors"
+                  href="https://drive.google.com/drive/folders/1vI9TAUDnSSLoxbbawBgpx-c-09_KpQ61"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block transition-transform hover:scale-[1.03] active:scale-[0.98]"
                   aria-label="Get it on Google Play"
                 >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
-                    <path d="M3.18 23.76c.3.17.65.19.97.07l11.65-6.73-2.55-2.55-10.07 9.21zM.5 1.5C.19 1.83 0 2.33 0 3v18c0 .67.19 1.17.51 1.5l.08.07 10.08-10.08v-.24L.58 1.43.5 1.5zM20.25 10.35l-2.87-1.66-2.84 2.84 2.84 2.84 2.89-1.67c.82-.48.82-1.87-.02-2.35zM4.15.17L15.8 6.9l-2.55 2.55L3.18.24C3.5.12 3.85.14 4.15.17z"/>
+                  <svg
+                    role="img"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 135 40"
+                    className="h-[44px] w-auto"
+                  >
+                    <defs>
+                      <linearGradient id="gp-blue" x1="3.05" y1=".11" x2="10.92" y2="7.98" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stopColor="#00A0FF" />
+                        <stop offset=".26" stopColor="#00BEFF" />
+                        <stop offset=".51" stopColor="#00D2FF" />
+                        <stop offset=".76" stopColor="#00DFFF" />
+                        <stop offset="1" stopColor="#00E3FF" />
+                      </linearGradient>
+                      <linearGradient id="gp-orange" x1="16.95" y1="10.97" x2=".54" y2="-5.45" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stopColor="#FFE000" />
+                        <stop offset=".41" stopColor="#FFBD00" />
+                        <stop offset=".78" stopColor="#FFA500" />
+                        <stop offset="1" stopColor="#FF9C00" />
+                      </linearGradient>
+                      <linearGradient id="gp-red" x1="15.16" y1="12.6" x2="-3.71" y2="31.46" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stopColor="#FF3A44" />
+                        <stop offset="1" stopColor="#C31162" />
+                      </linearGradient>
+                      <linearGradient id="gp-green" x1="1.5" y1="-5.27" x2="9.93" y2="3.16" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stopColor="#32A071" />
+                        <stop offset=".07" stopColor="#2DA771" />
+                        <stop offset=".48" stopColor="#15CF74" />
+                        <stop offset=".8" stopColor="#06E775" />
+                        <stop offset="1" stopColor="#00F076" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="135" height="40" rx="6" fill="#000" />
+                    <rect x="0.5" y="0.5" width="134" height="39" rx="5.5" fill="none" stroke="#A6A6A6" strokeWidth="0.5" />
+                    <g transform="translate(11 9)">
+                      <path d="M.4.4A1.62 1.62 0 0 0 0 1.56v18.88c0 .47.14.86.4 1.16l.06.06L11.05 11v-.24L.46.34.4.4z" fill="url(#gp-blue)" />
+                      <path d="m14.58 14.57-3.53-3.53v-.24l3.53-3.53.08.04 4.18 2.37c1.19.68 1.19 1.79 0 2.47l-4.18 2.37-.08.05z" fill="url(#gp-orange)" />
+                      <path d="m14.66 14.52-3.61-3.6L.4 21.6c.39.42 1.04.47 1.77.06l12.49-7.14" fill="url(#gp-red)" />
+                      <path d="M14.66 7.32 2.17.18C1.44-.23.79-.18.4.24L11.05 10.92l3.61-3.6z" fill="url(#gp-green)" />
+                    </g>
+                    <text x="40" y="17" fill="#fff" fontFamily="Roboto, Helvetica, Arial, sans-serif" fontSize="7" fontWeight="400">GET IT ON</text>
+                    <text x="40" y="30" fill="#fff" fontFamily="Roboto, Helvetica, Arial, sans-serif" fontSize="14" fontWeight="600">Google Play</text>
                   </svg>
-                  <div className="text-left leading-tight">
-                    <p className="text-[9px] opacity-80 uppercase tracking-wide">Get it on</p>
-                    <p className="text-[15px] font-semibold tracking-tight">Google Play</p>
-                  </div>
                 </a>
               </div>
             </div>
@@ -515,5 +469,8 @@ export default function Home() {
       </section>
 
     </main>
+
+    <WaitlistModal open={waitlist.open} source={waitlist.source} onClose={closeWaitlist} />
+    </>
   );
 }

@@ -1,40 +1,67 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { isAuthenticated } from "@/lib/auth";
+import { usePricing, currencySymbol, formatPrice } from "@/lib/pricing";
 
 export default function Pricing() {
   const [isYearly, setIsYearly] = useState(true);
+  const [, navigate] = useLocation();
+  const { pricing } = usePricing();
+
+  const handleSubscribe = (plan: "monthly" | "yearly") => {
+    if (isAuthenticated()) {
+      navigate(`/subscription/${plan}`);
+    } else {
+      sessionStorage.setItem("post_login_redirect", `/subscription/${plan}`);
+      navigate(`/login?isPayment=true&plan=${plan}`);
+    }
+  };
+
+  const yearlyAsMonthly = pricing.yearlyPrice / 12;
+  const monthlyAnnual = pricing.monthlyPrice * 12;
+  const savePercent =
+    monthlyAnnual > 0
+      ? Math.round(((monthlyAnnual - pricing.yearlyPrice) / monthlyAnnual) * 100)
+      : 0;
+  const sym = currencySymbol(pricing.currency);
 
   return (
+    <>
     <main className="w-full flex flex-col min-h-screen pt-28 pb-20 bg-white">
       <div className="max-w-7xl mx-auto px-6 w-full">
-        
+
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h1 className="text-4xl md:text-5xl font-brand font-medium mb-6 text-foreground">Simple, transparent pricing</h1>
           <p className="text-lg text-muted-foreground mb-10">
             Everything you need to manage your clients in one beautiful space. No hidden fees or complex tiers.
           </p>
-          
+
           <div className="flex items-center justify-center space-x-4">
             <span className={`text-sm font-medium ${!isYearly ? "text-foreground" : "text-muted-foreground"}`}>Monthly</span>
-            <Switch 
-              checked={isYearly} 
-              onCheckedChange={setIsYearly} 
+            <Switch
+              checked={isYearly}
+              onCheckedChange={setIsYearly}
               className="data-[state=checked]:bg-[#C2A3A3]"
             />
             <span className={`text-sm font-medium ${isYearly ? "text-foreground" : "text-muted-foreground"}`}>
-              Yearly <span className="ml-1 text-[#C2A3A3] text-xs px-2 py-1 bg-[#F7F6F4] rounded-full">Save 37%</span>
+              Yearly
+              {savePercent > 0 && (
+                <span className="ml-1 text-[#C2A3A3] text-xs px-2 py-1 bg-[#F7F6F4] rounded-full">
+                  Save {savePercent}%
+                </span>
+              )}
             </span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          
+
           {/* Monthly Tier */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -47,13 +74,13 @@ export default function Pricing() {
             )}
             <h3 className="text-2xl font-brand font-medium mb-2">Monthly</h3>
             <div className="mb-6">
-              <span className="text-4xl font-semibold">£12.99</span>
+              <span className="text-4xl font-semibold">{formatPrice(pricing.monthlyPrice, pricing.currency)}</span>
               <span className="text-muted-foreground">/month</span>
             </div>
             <p className="text-sm text-muted-foreground mb-8">Perfect for getting started and experiencing the calm workflow.</p>
-            
-            <Button asChild className="w-full bg-white text-foreground hover:bg-gray-50 border border-border h-12 rounded-full mb-8">
-              <Link href="#">Start Free Trial</Link>
+
+            <Button onClick={() => handleSubscribe("monthly")} className="w-full bg-white text-foreground hover:bg-gray-50 border border-border h-12 rounded-full mb-8">
+              Get Started
             </Button>
 
             <div className="space-y-4">
@@ -74,7 +101,7 @@ export default function Pricing() {
           </motion.div>
 
           {/* Yearly Tier */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -88,15 +115,17 @@ export default function Pricing() {
             <h3 className="text-2xl font-brand font-medium mb-2">Yearly</h3>
             <div className="mb-6 flex flex-col">
               <div>
-                <span className="text-4xl font-semibold">£99</span>
+                <span className="text-4xl font-semibold">{formatPrice(pricing.yearlyPrice, pricing.currency)}</span>
                 <span className="text-muted-foreground">/year</span>
               </div>
-              <span className="text-sm text-[#C2A3A3] mt-1 font-medium">Equates to £8.25/month</span>
+              <span className="text-sm text-[#C2A3A3] mt-1 font-medium">
+                Equates to {sym}{yearlyAsMonthly.toFixed(2)}/month
+              </span>
             </div>
             <p className="text-sm text-muted-foreground mb-8">For committed professionals ready to streamline their practice.</p>
-            
-            <Button asChild className="w-full bg-[#C2A3A3] text-white hover:bg-[#b09191] h-12 rounded-full mb-8 shadow-md shadow-[#C2A3A3]/20">
-              <Link href="#">Start Free Trial</Link>
+
+            <Button onClick={() => handleSubscribe("yearly")} className="w-full bg-[#C2A3A3] text-white hover:bg-[#b09191] h-12 rounded-full mb-8 shadow-md shadow-[#C2A3A3]/20">
+              Get Started
             </Button>
 
             <div className="space-y-4">
@@ -138,5 +167,6 @@ export default function Pricing() {
 
       </div>
     </main>
+    </>
   );
 }
